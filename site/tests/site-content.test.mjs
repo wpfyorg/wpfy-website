@@ -49,14 +49,17 @@ test("install guide documents the Cloudflare panel and agent VPS flow without lo
   }
 });
 
-test("homepage advertises the Cloudflare-hosted panel and labels local screenshots legacy", () => {
+test("homepage presents only the Cloudflare panel and links to agent setup", () => {
   const html = read("public/index.html");
-  for (const forbidden of ["wpfy panel --local", "wpfy panel expose", "install.sh", "WPFY_REF=v1.0.0", "No Cloudflare account needed for one server", "optional Cloudflare dashboard is in preview"]) {
-    assert.ok(!html.includes(forbidden), `homepage drops ${forbidden}`);
-  }
-  assert.match(html, /Legacy local panel/);
-  assert.match(html, /Legacy screenshots — VPS-hosted local panel \(deprecated\)/);
-  assert.match(html, /Existing installations continue to work/);
-  assert.match(html, /Panel on Cloudflare Workers \+ D1/);
+  assert.doesNotMatch(html, /legacy|deprecated|local panel|VPS-hosted|wpfy panel (?:--local|expose|service)|\/assets\/img\/panel\/|git clone/i);
+  assert.match(html, /<h1[^>]*>.*Cloudflare/);
+  assert.match(html, /Workers \+ D1/);
   assert.match(html, /WordPress stays on your VPS/);
+  assert.match(html, /href="\/install\/#vps-setup"/);
+});
+
+test("site navigation has no release warnings or removed sections", () => {
+  for (const file of ["public/index.html", "public/install/index.html", "public/404.html", "worker/render.js"]) {
+    assert.doesNotMatch(read(file), /Beta\s*\/\s*RC|release candidate|#commands|Panel gallery/i);
+  }
 });

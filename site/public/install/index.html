@@ -29,14 +29,6 @@
 <body class="install-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="announce" role="note" aria-label="Release status">
-    <div class="container announce__inner">
-      <span class="announce__badge">Beta / RC</span>
-      <span>WPFY is beta / RC software — test on a fresh Ubuntu 24.04 VPS before production.</span>
-      <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">Release notes</a>
-    </div>
-  </div>
-
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="/" aria-label="WPFY home">
@@ -47,7 +39,7 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="/#product">Product</a></li>
           <li><a class="nav-link" href="/#architecture">Architecture</a></li>
-          <li><a class="nav-link" href="/#commands">Commands</a></li>
+          <li><a class="nav-link" href="/#panel">Setup</a></li>
           <li><a class="nav-link" href="/blog/">Blog</a></li>
           <li><a class="nav-link" href="/install/" aria-current="page">Install guide</a></li>
           <li><a class="nav-link" href="https://docs.wpfy.org" rel="noopener">Docs</a></li>
@@ -368,12 +360,12 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
         <div class="install-section-head">
           <p class="eyebrow eyebrow--coral">Know before you install</p>
           <h2 class="install-section-title" id="boundaries-title">Boundaries and honest limits</h2>
-          <p class="install-section-lede">WPFY is beta / RC software under active development. Read these limits before pointing it at anything you care about.</p>
+          <p class="install-section-lede">Check server requirements and plan backups before going live.</p>
         </div>
         <dl class="install-boundaries">
           <div class="install-boundary">
-            <dt>Beta / RC software</dt>
-            <dd>Releases are tested but still pre-1.1 maturity. Start on a fresh, disposable Ubuntu 24.04 VPS and keep independent backups.</dd>
+            <dt>Test before rollout</dt>
+            <dd>Start on a fresh, disposable Ubuntu 24.04 VPS and keep independent backups.</dd>
           </div>
           <div class="install-boundary">
             <dt>Fresh hosts only</dt>
@@ -419,7 +411,6 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
           </a>
           <p class="footer-tagline">Open-source WordPress control panel and CLI. Panel on Cloudflare Workers + D1; WordPress on your Ubuntu VPS.</p>
           <div class="footer-status">
-            <span class="pill pill--beta">Beta / RC</span>
             <span class="pill pill--plain">AGPL-3.0-only</span>
           </div>
         </div>
@@ -429,8 +420,8 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
           <ul class="footer-links">
             <li><a href="/#product">Features</a></li>
             <li><a href="/#architecture">Architecture</a></li>
-            <li><a href="/#commands">Commands</a></li>
-            <li><a href="/#panel">Panel gallery</a></li>
+            <li><a href="/install/#vps-setup">Connect a server</a></li>
+            <li><a href="/#panel">Cloudflare setup</a></li>
             <li><a href="/#boundaries">Boundaries</a></li>
           </ul>
         </nav>
@@ -474,7 +465,7 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
 
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> WPFY. Open source under AGPL-3.0-only.</p>
-        <p>WPFY is beta / RC software, provided as is and without warranty. <a href="/#boundaries">Read the boundaries</a>.</p>
+        <p>WPFY is provided as is and without warranty. <a href="/#boundaries">Read the boundaries</a>.</p>
       </div>
     </div>
   </footer>

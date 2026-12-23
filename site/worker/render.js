@@ -11,14 +11,6 @@ export function renderHeader(active = "") {
   const installCurrent = active === "install" ? ' aria-current="page"' : "";
   return `<a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="announce" role="note" aria-label="Release status">
-    <div class="container announce__inner">
-      <span class="announce__badge">Beta / RC</span>
-      <span>WPFY is beta / RC software — test on a fresh Ubuntu 24.04 VPS before production.</span>
-      <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">Release notes</a>
-    </div>
-  </div>
-
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="/" aria-label="WPFY home">
@@ -29,7 +21,7 @@ export function renderHeader(active = "") {
         <ul class="nav-list">
           <li><a class="nav-link" href="/#product">Product</a></li>
           <li><a class="nav-link" href="/#architecture">Architecture</a></li>
-          <li><a class="nav-link" href="/#commands">Commands</a></li>
+          <li><a class="nav-link" href="/#panel">Setup</a></li>
           <li><a class="nav-link" href="/blog/"${blogCurrent}>Blog</a></li>
           <li><a class="nav-link" href="/install/"${installCurrent}>Install guide</a></li>
           <li><a class="nav-link" href="https://docs.wpfy.org" rel="noopener">Docs</a></li>
@@ -65,7 +57,6 @@ export function renderFooter() {
           </a>
           <p class="footer-tagline">Open-source WordPress control panel and CLI. Panel on Cloudflare Workers + D1; WordPress on your Ubuntu VPS.</p>
           <div class="footer-status">
-            <span class="pill pill--beta">Beta / RC</span>
             <span class="pill pill--plain">AGPL-3.0-only</span>
           </div>
         </div>
@@ -75,8 +66,8 @@ export function renderFooter() {
           <ul class="footer-links">
             <li><a href="/#product">Features</a></li>
             <li><a href="/#architecture">Architecture</a></li>
-            <li><a href="/#commands">Commands</a></li>
-            <li><a href="/#panel">Panel gallery</a></li>
+            <li><a href="/install/#vps-setup">Connect a server</a></li>
+            <li><a href="/#panel">Cloudflare setup</a></li>
             <li><a href="/#boundaries">Boundaries</a></li>
           </ul>
         </nav>
@@ -121,7 +112,7 @@ export function renderFooter() {
 
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> WPFY. Open source under AGPL-3.0-only.</p>
-        <p>WPFY is beta / RC software, provided as is and without warranty. <a href="/#boundaries">Read the boundaries</a>.</p>
+        <p>WPFY is provided as is and without warranty. <a href="/#boundaries">Read the boundaries</a>.</p>
       </div>
     </div>
   </footer>`;
