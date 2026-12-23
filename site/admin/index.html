@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WPFY CMS</title>
+  <link rel="stylesheet" href="/admin/app.css">
+  <script defer src="/admin/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="adm-header">
+      <div class="adm-header-inner">
+        <a class="adm-brand" href="/admin/" id="brand-link"><span class="adm-brand-mark" aria-hidden="true">W</span> WPFY CMS</a>
+        <nav class="adm-tabs" aria-label="CMS sections" id="adm-tabs" hidden>
+          <button type="button" class="adm-tab" data-view="posts">Posts</button>
+          <button type="button" class="adm-tab" data-view="media">Media</button>
+        </nav>
+        <div class="adm-user" id="adm-user"></div>
+      </div>
+    </header>
+    <main class="adm-main" id="adm-view">
+      <p class="adm-loading">Loading…</p>
+    </main>
+    <div id="adm-modal-root"></div>
+    <div id="adm-toast" class="adm-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>

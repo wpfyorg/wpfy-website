@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-12-23T03:30:32+00:00",
+  "source": "https://wpfy.org",
+  "policy": "Posts and important pages keep their exact original trailing-slash permalinks (1:1, no redirect needed). Empty/thin WordPress placeholder pages 301 to / with a documented reason. Worker routes below are generated dynamically and are not static files.",
+  "redirects": {
+    "/testing/": {
+      "to": "/",
+      "status": 301,
+      "reason": "Empty test page containing only the word 'hrte'; no content worth preserving."
+    },
+    "/temp/": {
+      "to": "/",
+      "status": 301,
+      "reason": "Empty WordPress placeholder page (0 bytes of content)."
+    },
+    "/features/": {
+      "to": "/",
+      "status": 301,
+      "reason": "Empty WordPress placeholder page (0 bytes of content)."
+    },
+    "/products/": {
+      "to": "/",
+      "status": 301,
+      "reason": "Empty WordPress placeholder page (0 bytes of content)."
+    },
+    "/coupons/": {
+      "to": "/",
+      "status": 301,
+      "reason": "Thin page containing only the unrendered [couponzen_page] shortcode; no coupons exist."
+    },
+    "/category/customisation/": {
+      "to": "/blog/",
+      "status": 301,
+      "reason": "Old WordPress category archive 'Customisation'; posts are preserved at their original permalinks and indexed at /blog/."
+    },
+    "/category/how-to/": {
+      "to": "/blog/",
+      "status": 301,
+      "reason": "Old WordPress category archive 'How TO'; posts are preserved at their original permalinks and indexed at /blog/."
+    },
+    "/category/theme/": {
+      "to": "/blog/",
+      "status": 301,
+      "reason": "Old WordPress category archive 'Theme'; posts are preserved at their original permalinks and indexed at /blog/."
+    },
+    "/category/tutorial/": {
+      "to": "/blog/",
+      "status": 301,
+      "reason": "Old WordPress category archive 'Tutorial'; posts are preserved at their original permalinks and indexed at /blog/."
+    },
+    "/category/wp-speedup/": {
+      "to": "/blog/",
+      "status": 301,
+      "reason": "Old WordPress category archive 'WP Speedup'; posts are preserved at their original permalinks and indexed at /blog/."
+    },
+    "/author/arnab-mohapatra/": {
+      "to": "/blog/",
+      "status": 301,
+      "reason": "Old WordPress author archive; author's posts are preserved and indexed at /blog/."
+    }
+  },
+  "preserved": {
+    "https://wpfy.org/how-to-add-swap-space-on-ubuntu-18-04/": {
+      "new_path": "/how-to-add-swap-space-on-ubuntu-18-04/",
+      "status": 200,
+      "type": "post",
+      "id": 1611,
+      "slug": "how-to-add-swap-space-on-ubuntu-18-04"
+    },
+    "https://wpfy.org/add-native-lazy-loading-to-your-wordpress-site/": {
+      "new_path": "/add-native-lazy-loading-to-your-wordpress-site/",
+      "status": 200,
+      "type": "post",
+      "id": 1279,
+      "slug": "add-native-lazy-loading-to-your-wordpress-site"
+    },
+    "https://wpfy.org/host-any-external-file-locally-in-wordpress/": {
+      "new_path": "/host-any-external-file-locally-in-wordpress/",
+      "status": 200,
+      "type": "post",
+      "id": 1743,
+      "slug": "host-any-external-file-locally-in-wordpress"
+    },
+    "https://wpfy.org/adding-a-putty-ppk-key-to-macos-ssh-terminal/": {
+      "new_path": "/adding-a-putty-ppk-key-to-macos-ssh-terminal/",
+      "status": 200,
+      "type": "post",
+      "id": 2221,
+      "slug": "adding-a-putty-ppk-key-to-macos-ssh-terminal"
+    },
+    "https://wpfy.org/how-to-add-author-bio-box-in-generatepress/": {
+      "new_path": "/how-to-add-author-bio-box-in-generatepress/",
+      "status": 200,
+      "type": "post",
+      "id": 1105,
+      "slug": "how-to-add-author-bio-box-in-generatepress"
+    },
+    "https://wpfy.org/about-us/": {
+      "new_path": "/about-us/",
+      "status": 200,
+      "type": "page",
+      "id": 223,
+      "slug": "about-us"
+    },
+    "https://wpfy.org/book-a-consulation/": {
+      "new_path": "/book-a-consulation/",
+      "status": 200,
+      "type": "page",
+      "id": 112,
+      "slug": "book-a-consulation"
+    },
+    "https://wpfy.org/contact/": {
+      "new_path": "/contact/",
+      "status": 200,
+      "type": "page",
+      "id": 1932,
+      "slug": "contact"
+    },
+    "https://wpfy.org/cookie-policy/": {
+      "new_path": "/cookie-policy/",
+      "status": 200,
+      "type": "page",
+      "id": 1622,
+      "slug": "cookie-policy"
+    },
+    "https://wpfy.org/how-to-request-changes/": {
+      "new_path": "/how-to-request-changes/",
+      "status": 200,
+      "type": "page",
+      "id": 184,
+      "slug": "how-to-request-changes"
+    },
+    "https://wpfy.org/privacy-policy/": {
+      "new_path": "/privacy-policy/",
+      "status": 200,
+      "type": "page",
+      "id": 7,
+      "slug": "privacy-policy"
+    },
+    "https://wpfy.org/services/": {
+      "new_path": "/services/",
+      "status": 200,
+      "type": "page",
+      "id": 43,
+      "slug": "services"
+    },
+    "https://wpfy.org/terms-and-conditions/": {
+      "new_path": "/terms-and-conditions/",
+      "status": 200,
+      "type": "page",
+      "id": 1621,
+      "slug": "terms-and-conditions"
+    }
+  },
+  "worker_routes": {
+    "/blog/": {
+      "status": 200,
+      "expected": "Dynamic blog index generated by the CMS Worker from D1 posts. Do NOT create a static site/public/blog/ directory."
+    },
+    "/feed/": {
+      "status": 200,
+      "expected": "RSS 2.0 feed generated from D1 posts (also expose /feed.xml as an alias if convenient). Include original post links, pubDate, author, categories and featured image enclosure if available."
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "expected": "XML sitemap generated from D1 posts + static pages (home, blog, about-us, contact, services, book-a-consulation, how-to-request-changes, legacy policy pages, /legal/* pages)."
+    },
+    "/wp-sitemap.xml": {
+      "status": 301,
+      "to": "/sitemap.xml",
+      "expected": "Permanent redirect to /sitemap.xml (old WordPress sitemap index)."
+    },
+    "/wp-content/uploads/*": {
+      "status": 301,
+      "expected": "Legacy WordPress upload URLs should 301 to /media/<filename> using media-manifest.json by_original_url (exact mapping)."
+    },
+    "/legal/*": {
+      "status": 200,
+      "expected": "Static legal pages copied to site/public/legal/<name>/index.html."
+    }
+  },
+  "notes": [
+    "All 5 post permalinks are preserved exactly: /<slug>/ (trailing slash).",
+    "8 important WordPress pages are preserved exactly: /about-us/, /contact/, /services/, /privacy-policy/, /cookie-policy/, /terms-and-conditions/, /book-a-consulation/, /how-to-request-changes/.",
+    "Old WordPress /legal/* pages do not exist; the /legal/* routes are the new site's existing legal pages preserved from the repository legal/ directory.",
+    "trailing-slash variants without slash (e.g. /about-us) should be normalized to /about-us/ with a 301 by the Worker/edge if the host does not do it automatically."
+  ]
+}

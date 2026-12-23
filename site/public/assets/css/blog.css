@@ -1,0 +1,18 @@
+/* Worker-rendered blog/article extras. Builds on tokens and components in site.css. */
+.blog-section { background: var(--canvas); }
+.blog-section .blog-list .post-card { box-shadow: var(--shadow-sm); }
+.blog-section .empty-state { background: var(--surface); }
+
+.post-hero__tags { margin-bottom: 18px; }
+.post-hero__meta { margin-top: 20px; }
+.post-hero__meta .post-author strong { color: var(--ink); font-weight: 600; }
+.post-hero .post-lede + .post-hero__meta { margin-top: 20px; }
+
+.post-article .post-body > :first-child { margin-top: 0; }
+.post-article .post-footer .tag-list { margin: 0; }
+.post-article .post-cover { margin-top: 0; }
+
+@media (max-width: 640px) {
+  .post-hero__tags { margin-bottom: 14px; }
+  .post-cover { margin-bottom: 26px; }
+}

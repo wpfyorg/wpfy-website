@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WPFY — WordPress control panel &amp; CLI for Ubuntu VPS</title>
+  <meta name="description" content="WPFY is an open-source control panel and CLI for WordPress on your own Ubuntu VPS. Each site runs in its own Docker Compose stack with its own PHP version, database, HTTPS, and backups.">
+  <link rel="canonical" href="https://wpfy.org/">
+  <meta name="theme-color" content="#f6f8fd">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WPFY">
+  <meta property="og:title" content="WPFY — WordPress infrastructure, on your own VPS">
+  <meta property="og:description" content="An open-source control panel and CLI for WordPress on Ubuntu VPS. One Docker Compose stack per site. The panel runs on your server; an optional Cloudflare dashboard is in preview.">
+  <meta property="og:url" content="https://wpfy.org/">
+  <meta property="og:image" content="https://wpfy.org/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WPFY — WordPress infrastructure, on your own VPS">
+  <meta name="twitter:description" content="Open-source control panel and CLI for WordPress on Ubuntu VPS. One Docker Compose stack per site.">
+  <meta name="twitter:image" content="https://wpfy.org/assets/img/og.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript>
+    <style>
+      .nav-toggle { display: none !important; }
+      .site-nav { position: static !important; display: block !important; margin-left: auto !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; max-height: none !important; }
+      .nav-list { flex-direction: row !important; flex-wrap: wrap; justify-content: flex-end; gap: 2px !important; }
+      .nav-link { padding: 9px 12px !important; font-size: 0.91rem !important; }
+      .nav-cta { display: none !important; }
+      .site-header__cta { display: none !important; }
+      @media (max-width: 1060px) {
+        .site-header__inner { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: 10px; }
+        .nav-list { justify-content: flex-start; }
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce" role="note" aria-label="Release status">
+    <div class="container announce__inner">
+      <span class="announce__badge">Beta / RC</span>
+      <span>WPFY is beta / RC software — test on a fresh VPS before production.</span>
+      <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">Release notes</a>
+    </div>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="WPFY home">
+        <img src="/assets/img/wpfy-logo.svg" alt="WPFY" width="72" height="32">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#product">Product</a></li>
+          <li><a class="nav-link" href="#architecture">Architecture</a></li>
+          <li><a class="nav-link" href="#commands">Commands</a></li>
+          <li><a class="nav-link" href="/blog/">Blog</a></li>
+          <li><a class="nav-link" href="/install/">Install guide</a></li>
+          <li><a class="nav-link" href="https://docs.wpfy.org" rel="noopener">Docs</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn--primary" href="/install/">Install with Cloudflare</a>
+          <a class="btn btn--ghost" href="https://github.com/wpfyorg/wpfy" rel="noopener">View on GitHub</a>
+        </div>
+      </nav>
+
+      <div class="site-header__cta">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/wpfyorg/wpfy" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.8 10.8 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+          View on GitHub
+        </a>
+        <a class="btn btn--primary btn--sm" href="/install/">Install with Cloudflare</a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== Hero ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__badges">
+            <span class="pill pill--beta">Beta / RC</span>
+            <span class="pill">Open source · AGPL-3.0-only</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">WordPress infrastructure, <span class="hl">on your own VPS.</span></h1>
+          <p class="hero__lede">WPFY is an open-source control panel and CLI for Ubuntu VPS. Each WordPress site runs in its own Docker Compose stack — with its own PHP version, database, HTTPS, and backups. The panel runs on your server; an optional Cloudflare dashboard is in preview.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="/install/">
+              Install with Cloudflare
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://github.com/wpfyorg/wpfy" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.8 10.8 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+          <ul class="hero__facts">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              Fresh Ubuntu 24.04 VPS
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              No Cloudflare account needed for one server
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              Docker Compose per site
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <img class="hero-art" src="/assets/img/hero-infrastructure.svg" width="760" height="640" fetchpriority="high" alt="Illustration: an optional Cloudflare dashboard in preview connects over outbound HTTPS to your Ubuntu VPS, which manages three Docker Compose site stacks.">
+          <a class="hero-shot" href="/assets/img/panel/wpfy-sites.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot of the WPFY panel Sites page">
+            <img src="/assets/img/panel/wpfy-sites.png" width="1200" height="850" fetchpriority="high" alt="WPFY panel Sites page listing demo WordPress and static sites with their PHP versions, status, and backup state.">
+          </a>
+          <span class="hero-chip hero-chip--panel">Local panel · demo sites</span>
+          <span class="hero-chip hero-chip--vps">WordPress stays on your VPS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Stack strip ============================== -->
+    <section class="stack-strip" aria-label="Components WPFY builds on">
+      <div class="container stack-strip__inner">
+        <span class="stack-strip__label">Built on components you already run</span>
+        <ul class="stack-strip__items">
+          <li>Ubuntu 24.04</li>
+          <li>Docker Engine &amp; Compose</li>
+          <li>Traefik</li>
+          <li>Nginx</li>
+          <li>MariaDB</li>
+          <li>Redis</li>
+          <li>Let’s Encrypt</li>
+          <li>WP-CLI</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== Features ============================== -->
+    <section class="section section--white" id="product" aria-labelledby="product-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Product</span>
+          <h2 class="section-title" id="product-title">Everything you need to run WordPress on your own server</h2>
+          <p class="section-lede">Sites, PHP, certificates, caching, backups, and access control — from one panel or from the CLI. Each site is an isolated Docker Compose project, so changing one doesn’t mean touching the rest.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+            </span>
+            <h3>Sites &amp; stacks</h3>
+            <p>Create WordPress, multisite, PHP, or static sites. Each one gets its own Docker Compose project, files, database, credentials, and private network.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon feature-icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg>
+            </span>
+            <h3>PHP per site</h3>
+            <p>Choose the PHP version for each site and tune PHP-FPM without changing the store next door. Upgrade PHP on a staging site while production stays put.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon feature-icon--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3>HTTPS that renews</h3>
+            <p>Request and renew Let’s Encrypt certificates from the panel or CLI. Wildcard certificates are supported and require Cloudflare DNS.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>
+            </span>
+            <h3>Redis &amp; FastCGI cache</h3>
+            <p>Enable Redis object caching or FastCGI page caching per site, then purge a single site’s cache without flushing the others.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon feature-icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m7 9 3.5 3L7 15"/><path d="M12.5 15H17"/></svg>
+            </span>
+            <h3>WordPress &amp; WP-CLI</h3>
+            <p>Run WP-CLI inside a site, manage cron jobs, and inspect logs — from the panel or your terminal, without leaving the stack you’re working on.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon feature-icon--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+            </span>
+            <h3>Backups &amp; restores</h3>
+            <p>Schedule verified local archives with retention rules, copy them to S3-compatible storage using named profiles, and restore a chosen archive or the latest backup.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>
+            </span>
+            <h3>Accounts &amp; access</h3>
+            <p>Assign administrators or site managers, restrict managers to selected sites, and enable TOTP. Per-site SFTP access is available when you need file access.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon feature-icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 6v6c0 4.6 3.4 8 8 9.5 4.6-1.5 8-4.9 8-9.5V6l-8-3.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+            </span>
+            <h3>Firewall &amp; fail2ban</h3>
+            <p>Apply UFW presets with SSH lockout checks, and run fail2ban for container traffic from the panel or the command line.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon feature-icon--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.5-7 4.5 14 2.5-7h5.5"/></svg>
+            </span>
+            <h3>Diagnostics &amp; logs</h3>
+            <p>Inspect service health, runtime logs, and the history of panel operations. Configure SMTP and send a test message when you need mail to work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Showcase / commands ============================== -->
+    <section class="section showcase" id="commands" aria-labelledby="commands-title">
+      <div class="container showcase__grid">
+        <div class="showcase__copy">
+          <span class="eyebrow eyebrow--violet">From fresh VPS to first site</span>
+          <h2 class="section-title" id="commands-title">From bare Ubuntu to a live WordPress site, in a few commands.</h2>
+          <p class="section-lede">Install WPFY, prepare the shared stack, then create a site with its own PHP version, database, and Let’s Encrypt certificate. Everything in the panel maps to the same CLI.</p>
+          <ul class="showcase__points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              <span>The installer pins v1.0.0 and checks the source archive against the published SHA-256.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              <span>The shared stack brings up Nginx, PHP, MariaDB, and WP-CLI in one step.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              <span>Every command documents itself: <code>wpfy &lt;command&gt; --help</code>.</span>
+            </li>
+          </ul>
+          <div class="showcase__actions">
+            <a class="btn btn--primary" href="/install/">Read the install guide</a>
+            <a class="text-link" href="https://docs.wpfy.org" rel="noopener">Browse the docs
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="deck" aria-label="Quick start commands">
+          <div class="deck__bar">
+            <span class="deck__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>quick start · Ubuntu 24.04</span>
+            <span class="deck__badge">Real commands</span>
+          </div>
+          <div class="deck__body">
+            <div class="deck-step">
+              <div class="deck-step__head">
+                <span class="deck-step__num">01</span>
+                <span class="deck-step__title">Install WPFY</span>
+                <span class="deck-step__note">pinned · SHA-256 checked</span>
+              </div>
+              <pre class="code-block"><code>curl -fsSLO https://raw.githubusercontent.com/wpfyorg/wpfy/v1.0.0/install.sh
+less install.sh
+
+sudo WPFY_REF=v1.0.0 \
+  WPFY_SOURCE_SHA256=df97207db347d03cc1d93348297419af4e08de32f7679685085cc5b61d83693a \
+  bash install.sh</code></pre>
+            </div>
+            <div class="deck-step">
+              <div class="deck-step__head">
+                <span class="deck-step__num">02</span>
+                <span class="deck-step__title">Prepare the shared stack</span>
+                <span class="deck-step__note">Nginx · PHP · MariaDB · WP-CLI</span>
+              </div>
+              <pre class="code-block"><code>wpfy stack acme-email admin@example.com
+wpfy stack install --nginx --php 8.3 --mariadb --wpcli</code></pre>
+            </div>
+            <div class="deck-step">
+              <div class="deck-step__head">
+                <span class="deck-step__num">03</span>
+                <span class="deck-step__title">Create your first site</span>
+                <span class="deck-step__note">WordPress + Let’s Encrypt</span>
+              </div>
+              <pre class="code-block"><code>wpfy site create example.com --wp --php 8.3 --email admin@example.com -le
+wpfy site status example.com</code></pre>
+            </div>
+          </div>
+          <div class="deck__foot">
+            <span>Replace <code>example.com</code> and the contact email. Set the Let’s Encrypt contact before starting the shared proxy.</span>
+            <a href="/install/">Full walkthrough →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Panel options ============================== -->
+    <section class="section section--white" id="panel-options" aria-labelledby="options-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow--violet">Two ways to operate</span>
+          <h2 class="section-title" id="options-title">Choose how you run the panel</h2>
+          <p class="section-lede">Start with the built-in panel on a single VPS. When you need several servers in one view, the optional Cloudflare dashboard is in preview.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan-card" data-reveal>
+            <div class="plan-card__top">
+              <span class="plan-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+              </span>
+              <span class="plan-card__badge">Single VPS</span>
+            </div>
+            <h3>Built-in local panel</h3>
+            <p class="plan-card__lede">Ships with WPFY and runs on your server. No Cloudflare account required.</p>
+            <ul class="plan-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Open it over an SSH tunnel with <code>wpfy panel --local</code>, or publish it on a domain with <code>wpfy panel expose</code>.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Exposing the panel checks DNS, named-user authentication, and TOTP enrollment before publishing.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Manage sites, PHP, HTTPS, cache, backups, users, firewall, and diagnostics in one place.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Runs without a Cloudflare account. The CLI and your sites keep working regardless.</span>
+              </li>
+            </ul>
+            <div class="plan-card__foot">
+              <a class="btn btn--dark" href="/install/">Install WPFY</a>
+              <span class="plan-card__fine">Best place to start</span>
+            </div>
+          </article>
+
+          <article class="plan-card plan-card--featured" data-reveal>
+            <div class="plan-card__top">
+              <span class="plan-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .7-8.35 6 6 0 0 0-11.55-1.3A4.9 4.9 0 0 0 7.5 18.5Z"/><path d="M12 12v5m0 0-2-2m2 2 2-2"/></svg>
+              </span>
+              <span class="plan-card__badge plan-card__badge--preview">Preview</span>
+            </div>
+            <h3>Cloudflare dashboard</h3>
+            <p class="plan-card__lede">Optional management view for several VPSs, built on Workers and D1. Enroll servers from an existing dashboard.</p>
+            <ul class="plan-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Each enrolled server polls over outbound HTTPS, so there is no management port to expose.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Health checks are enabled by default; other operations require explicit permission on the VPS.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Needs an agent-capable installation and an administrator invitation from an existing dashboard.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>WordPress traffic still goes to your VPS. Cloudflare doesn’t host your sites.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>The preview agent and the local panel do not have identical capabilities.</span>
+              </li>
+            </ul>
+            <div class="plan-card__foot">
+              <a class="btn btn--on-dark" href="https://github.com/wpfyorg/wpfy" rel="noopener">View the repository</a>
+              <span class="plan-card__fine">Agent on <code>main</code> · not in the v1.0.0 installer</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="plans-note">WPFY is open source under AGPL-3.0-only. You bring your own VPS and domain.</p>
+      </div>
+    </section>
+
+    <!-- ============================== Architecture ============================== -->
+    <section class="section section--soft" id="architecture" aria-labelledby="architecture-title">
+      <div class="container arch-grid">
+        <div class="arch-copy">
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title" id="architecture-title">Every site gets its own sealed stack.</h2>
+          <p class="section-lede">Traefik routes each domain to the site’s Nginx container. Only that web container joins the shared routing network; MariaDB and optional Redis stay on the site’s private network.</p>
+
+          <ul class="arch-points">
+            <li class="arch-point">
+              <span class="arch-point__num" aria-hidden="true">01</span>
+              <div>
+                <h3>One domain, one Compose project</h3>
+                <p>Each site has its own PHP version, database, files, and private network. Upgrade PHP on a staging site without changing the store next door.</p>
+              </div>
+            </li>
+            <li class="arch-point">
+              <span class="arch-point__num" aria-hidden="true">02</span>
+              <div>
+                <h3>Only the web container faces the rail</h3>
+                <p>Traefik handles routing on ports 80 and 443. MariaDB, Redis, and other services stay off the shared network.</p>
+              </div>
+            </li>
+            <li class="arch-point">
+              <span class="arch-point__num" aria-hidden="true">03</span>
+              <div>
+                <h3>Isolation you can reason about</h3>
+                <p>Each site gets its own Unix user, credentials, and writable files. WPFY is designed to reduce cross-site blast radius — it is not a boundary for untrusted tenants.</p>
+              </div>
+            </li>
+            <li class="arch-point">
+              <span class="arch-point__num" aria-hidden="true">04</span>
+              <div>
+                <h3>Optional dashboard, outbound only</h3>
+                <p>The preview agent on each VPS polls the Cloudflare dashboard over outbound HTTPS. WordPress traffic still goes to your VPS.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="arch-footnote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+            <span>The built-in local panel needs no Cloudflare account. The Cloudflare dashboard (Workers + D1) is optional and in Preview.</span>
+          </p>
+        </div>
+
+        <div class="arch-diagram" role="img" aria-label="Diagram: visitors connect over HTTPS to Traefik on the shared routing network, which forwards each domain to its own Nginx web container. Each site's private network holds WordPress and PHP, MariaDB, and optional Redis. An optional Cloudflare dashboard in preview reaches each VPS through an outbound HTTPS poll.">
+          <div class="arch-top">
+            <span class="arch-pill arch-pill--visitors">Visitors</span>
+            <span class="arch-link">HTTPS</span>
+            <span class="arch-pill arch-pill--traefik">Traefik <small>shared routing network · ports 80 / 443</small></span>
+            <span class="arch-link">routes by domain</span>
+          </div>
+          <div class="arch-rail" aria-hidden="true"></div>
+          <div class="arch-stacks">
+            <div class="arch-stack">
+              <div class="arch-site">demo-shop.test</div>
+              <div class="arch-web"><span class="arch-tag">web</span> Nginx</div>
+              <div class="arch-priv">
+                <span class="arch-priv__label">private network</span>
+                <span class="arch-chip">WordPress · PHP 8.4</span>
+                <span class="arch-chip">MariaDB</span>
+                <span class="arch-chip">Redis</span>
+              </div>
+            </div>
+            <div class="arch-stack">
+              <div class="arch-site">demo-blog.test</div>
+              <div class="arch-web"><span class="arch-tag">web</span> Nginx</div>
+              <div class="arch-priv">
+                <span class="arch-priv__label">private network</span>
+                <span class="arch-chip">WordPress · PHP 8.3</span>
+                <span class="arch-chip">MariaDB</span>
+                <span class="arch-chip">FastCGI cache</span>
+              </div>
+            </div>
+            <div class="arch-stack">
+              <div class="arch-site">demo-static.test</div>
+              <div class="arch-web"><span class="arch-tag">web</span> Nginx</div>
+              <div class="arch-priv">
+                <span class="arch-priv__label">private network</span>
+                <span class="arch-chip">Static site</span>
+                <span class="arch-chip">HTTPS</span>
+              </div>
+            </div>
+          </div>
+          <div class="arch-dash">
+            <span class="arch-dash__dot" aria-hidden="true"></span>
+            <span><strong>Optional Cloudflare dashboard</strong> <em>Preview</em> — each VPS polls outbound over HTTPS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Panel gallery ============================== -->
+    <section class="section section--white" id="panel" aria-labelledby="panel-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow--coral">Inside the panel</span>
+          <h2 class="section-title" id="panel-title">A real look at the local panel</h2>
+          <p class="section-lede">Screenshots from the local WPFY panel with demo sites. The demo runs without Docker, so sites appear as degraded. Select any screenshot to open it full size.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item" data-reveal>
+            <a class="gallery-item__shot" href="/assets/img/panel/wpfy-sites.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Sites">
+              <img src="/assets/img/panel/wpfy-sites.png" width="1200" height="850" loading="lazy" decoding="async" alt="WordPress and static sites with PHP versions and backup status">
+            </a>
+            <figcaption><strong>Sites</strong><span>WordPress and static sites with PHP versions and backup status.</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal>
+            <a class="gallery-item__shot" href="/assets/img/panel/wpfy-create.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Create a site">
+              <img src="/assets/img/panel/wpfy-create.png" width="1200" height="850" loading="lazy" decoding="async" alt="Choose a domain, PHP version, TLS, cache, and SFTP options">
+            </a>
+            <figcaption><strong>Create a site</strong><span>Choose a domain, PHP version, TLS, cache, and SFTP options.</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal>
+            <a class="gallery-item__shot" href="/assets/img/panel/wpfy-backup.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Remote backups">
+              <img src="/assets/img/panel/wpfy-backup.png" width="1200" height="850" loading="lazy" decoding="async" alt="Configure S3-compatible storage, schedules, and retention">
+            </a>
+            <figcaption><strong>Remote backups</strong><span>Configure S3-compatible storage, schedules, and retention.</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal>
+            <a class="gallery-item__shot" href="/assets/img/panel/wpfy-users.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Users and roles">
+              <img src="/assets/img/panel/wpfy-users.png" width="1200" height="850" loading="lazy" decoding="async" alt="Administrator and site manager accounts with site assignments">
+            </a>
+            <figcaption><strong>Users and roles</strong><span>Administrator and site manager accounts with site assignments.</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal>
+            <a class="gallery-item__shot" href="/assets/img/panel/wpfy-events.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Event history">
+              <img src="/assets/img/panel/wpfy-events.png" width="1200" height="850" loading="lazy" decoding="async" alt="Filter recent sign-ins and site operations by outcome">
+            </a>
+            <figcaption><strong>Event history</strong><span>Filter recent sign-ins and site operations by outcome.</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal>
+            <a class="gallery-item__shot" href="/assets/img/panel/wpfy-login.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Sign in">
+              <img src="/assets/img/panel/wpfy-login.png" width="1200" height="850" loading="lazy" decoding="async" alt="Sign in to the local WPFY panel">
+            </a>
+            <figcaption><strong>Sign in</strong><span>Sign in to the local WPFY panel.</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="gallery-note">Local panel with demo sites. The demo runs without Docker, so sites appear as degraded. Click any screenshot to enlarge it.</p>
+      </div>
+    </section>
+
+    <!-- ============================== CTA band ============================== -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <div>
+          <span class="eyebrow eyebrow--on-dark">Start on a fresh VPS</span>
+          <h2 id="cta-title">Bring your own server. Keep your WordPress.</h2>
+          <p class="cta-band__lede">WPFY installs on a fresh Ubuntu 24.04 VPS with sudo access. Point your domain’s A record at the server, allow inbound HTTP and HTTPS on ports 80 and 443, and follow the install guide.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--light btn--lg" href="/install/">
+            Install with Cloudflare
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--on-dark btn--lg" href="https://docs.wpfy.org" rel="noopener">Read the docs</a>
+        </div>
+        <p class="cta-band__fine">The Cloudflare dashboard is optional and in Preview. The local panel runs on your server without a Cloudflare account, and WordPress traffic always goes to your VPS.</p>
+      </div>
+    </section>
+
+    <!-- ============================== Boundaries ============================== -->
+    <section class="section section--dark boundaries" id="boundaries" aria-labelledby="boundaries-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow--on-dark">Honest boundaries</span>
+          <h2 class="section-title" id="boundaries-title">Know the boundaries before you install</h2>
+          <p class="section-lede">WPFY is beta / RC software, built for sites you trust. Here is what it does not promise yet.</p>
+        </div>
+
+        <div class="boundary-grid">
+          <article class="boundary-card" data-reveal>
+            <div class="boundary-card__head">
+              <span class="boundary-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 9.5v4.5M12 17h.01"/></svg>
+              </span>
+              <h3>Beta / RC software</h3>
+            </div>
+            <p>WPFY is under active development. Test it on a fresh Ubuntu 24.04 VPS before relying on it in production, and keep your own backups.</p>
+          </article>
+
+          <article class="boundary-card" data-reveal>
+            <div class="boundary-card__head">
+              <span class="boundary-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 6v6c0 4.6 3.4 8 8 9.5 4.6-1.5 8-4.9 8-9.5V6l-8-3.5Z"/><path d="M12 8v4.5M12 16h.01"/></svg>
+              </span>
+              <h3>Not for untrusted tenants</h3>
+            </div>
+            <p>Anyone with Docker daemon or host-level access can cross site boundaries. WPFY is not designed for mutually untrusted tenants and has not had an independent security audit or penetration test.</p>
+          </article>
+
+          <article class="boundary-card" data-reveal>
+            <div class="boundary-card__head">
+              <span class="boundary-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+              </span>
+              <h3>Fresh Ubuntu 24.04 first</h3>
+            </div>
+            <p>Start from a fresh Ubuntu 24.04 VPS with sudo access. WPFY does not migrate an existing host-installed WordPress stack.</p>
+          </article>
+
+          <article class="boundary-card" data-reveal>
+            <div class="boundary-card__head">
+              <span class="boundary-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .7-8.35 6 6 0 0 0-11.55-1.3A4.9 4.9 0 0 0 7.5 18.5Z"/><path d="M9 9.5 7.5 8M15 9.5 16.5 8"/></svg>
+              </span>
+              <h3>Cloudflare dashboard is Preview</h3>
+            </div>
+            <p>The VPS agent is on <code>main</code>, not in the v1.0.0 installer. It needs an agent-capable install and an invitation from an existing dashboard, and it doesn’t match every local panel capability.</p>
+          </article>
+
+          <article class="boundary-card" data-reveal>
+            <div class="boundary-card__head">
+              <span class="boundary-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+              </span>
+              <h3>Backups are WPFY-managed</h3>
+            </div>
+            <p>WPFY verifies local archives before publishing and checks disk space on restore. Check that the database is healthy before relying on a backup; automatic failure alerts are not included.</p>
+          </article>
+
+          <article class="boundary-card" data-reveal>
+            <div class="boundary-card__head">
+              <span class="boundary-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+              </span>
+              <h3>Release validation gaps</h3>
+            </div>
+            <p>The <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">v1.0.0 release notes</a> list gaps including real-provider S3 testing, auth under distributed load, external IPv4 bans, and the domainless panel on dual-stack hosts.</p>
+          </article>
+        </div>
+
+        <p class="boundaries__foot">Full live-testing notes and known gaps are in the <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">v1.0.0 release notes</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-aside">
+          <span class="eyebrow eyebrow--violet">Questions</span>
+          <h2 class="section-title" id="faq-title">Answers before you install</h2>
+          <p class="section-lede">Straight answers about what WPFY does, what Cloudflare does (and doesn’t do), and where the rough edges are.</p>
+
+          <div class="faq-help">
+            <span class="faq-help__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.9A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10.5h6M9 13.5h4"/></svg>
+            </span>
+            <div>
+              <strong>Still deciding?</strong>
+              <p>Read the install guide, browse the docs, or ask other operators on the <a href="https://forum.wpfy.org" rel="noopener">WPFY forum</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+                Is WPFY free and open source?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+              <p>WPFY is open source under AGPL-3.0-only. You run it on your own VPS with your own domain — there is no licence key to enter and no hosted account to create before you install.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+                Does Cloudflare host my WordPress sites?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+              <p>No. WordPress, PHP, MariaDB, and Redis run in Docker Compose projects on your VPS. The optional Cloudflare dashboard is a management view in Preview, built on Workers and D1, that enrolled servers poll over outbound HTTPS.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+                Do I need a Cloudflare account to use WPFY?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+              <p>No. On a single VPS, the built-in panel runs on the server and needs no Cloudflare account. A Cloudflare account is only relevant if you use the optional preview dashboard or request wildcard certificates, which require Cloudflare DNS.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+                Is WPFY production ready?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+              <p>WPFY is beta / RC software. The v1.0.0 release notes describe live testing on Ubuntu 24.04 and the gaps that remain. Test it on a fresh VPS before production use, and keep independent backups of anything you can’t afford to lose.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                Can different sites run different PHP versions?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+              <p>Yes. Each site is its own Docker Compose project with its own PHP version, PHP-FPM settings, database, files, and private network. You can upgrade PHP on a staging site without changing the site next door.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+                How do backups and restores work?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+              <p>Schedule backups with a systemd timer and set retention rules. WPFY verifies local archives before publishing them, and archives can be copied to S3-compatible storage using named profiles. Restore a selected archive or the latest backup; WPFY validates archive members and free disk space before changing the site. Shared Traefik and certificate state is backed up separately with <code>wpfy backup-edge</code>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+                Can WPFY migrate my existing WordPress site?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
+              <p>No. WPFY does not migrate an existing host-installed WordPress stack. It creates and manages sites from a fresh install; moving an existing site is a manual job.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+                How do I connect a VPS to the Cloudflare dashboard?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
+              <p>The agent is on <code>main</code>, not in the v1.0.0 installer. Choose <strong>Add server</strong> in an existing dashboard and copy the server ID and single-use enrollment token. Then run <code>python3 -m wpfy.agent enroll</code> with the Python environment that contains WPFY, enter the token at the prompt, run one poll with <code>python3 -m wpfy.agent run --once</code>, and check that the server and its sites appear.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Blog teaser ============================== -->
+    <section class="section section--tight section--white" id="blog" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="blog-teaser__card">
+          <div>
+            <span class="eyebrow eyebrow--violet">Blog</span>
+            <h2 id="blog-title">Notes from the stack</h2>
+            <p>Release notes, architecture write-ups, and honest notes on running WordPress on infrastructure you control. No growth hacks — just what changed, why, and what broke.</p>
+            <div class="blog-teaser__actions">
+              <a class="btn btn--dark" href="/blog/">
+                Visit the blog
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <ul class="blog-teaser__topics" aria-label="What we write about">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2V4Z"/><path d="M9 8.5h6M9 12h4"/></svg>
+              Release notes &amp; changelogs
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+              Architecture &amp; security notes
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m7 9 3.5 3L7 15"/><path d="M12.5 15H17"/></svg>
+              WordPress operations
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== Footer ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="WPFY home">
+            <img src="/assets/img/wpfy-logo-dark.svg" alt="WPFY" width="76" height="34">
+          </a>
+          <p class="footer-tagline">Open-source WordPress control panel and CLI for Ubuntu VPS. One Docker Compose stack per site, on infrastructure you control.</p>
+          <div class="footer-status">
+            <span class="pill pill--beta">Beta / RC</span>
+            <span class="pill pill--plain">AGPL-3.0-only</span>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Product">
+          <h2 class="footer-title">Product</h2>
+          <ul class="footer-links">
+            <li><a href="/#product">Features</a></li>
+            <li><a href="/#architecture">Architecture</a></li>
+            <li><a href="/#commands">Commands</a></li>
+            <li><a href="/#panel">Panel gallery</a></li>
+            <li><a href="/#boundaries">Boundaries</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resources">
+          <h2 class="footer-title">Resources</h2>
+          <ul class="footer-links">
+            <li><a href="/install/">Install guide</a></li>
+            <li><a href="https://docs.wpfy.org" rel="noopener">Documentation</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">Releases</a></li>
+            <li><a href="https://forum.wpfy.org" rel="noopener">Forum</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project">
+          <h2 class="footer-title">Project</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/wpfyorg/wpfy" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/wpfyorg/wpfy/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a></li>
+            <li><a href="https://github.com/wpfyorg/wpfy/blob/main/SECURITY.md" rel="noopener">Security policy</a></li>
+            <li><a href="https://github.com/wpfyorg/wpfy/blob/main/LICENSE" rel="noopener">License (AGPL-3.0)</a></li>
+            <li><a href="https://github.com/wpfyorg/wpfy/issues" rel="noopener">Report a bug</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Legal">
+          <h2 class="footer-title">Legal</h2>
+          <ul class="footer-links">
+            <li><a href="/legal/privacy/">Privacy policy</a></li>
+            <li><a href="/legal/terms/">Terms of service</a></li>
+            <li><a href="/legal/cookies/">Cookie policy</a></li>
+            <li><a href="/legal/refund/">Refund policy</a></li>
+            <li><a href="/legal/disclaimer/">Disclaimer</a></li>
+            <li><a href="/legal/dmca/">DMCA</a></li>
+            <li><a href="/legal/community/">Community guidelines</a></li>
+            <li><a href="/legal/affiliate-disclosure/">Affiliate disclosure</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> WPFY. Open source under AGPL-3.0-only.</p>
+        <p>WPFY is beta / RC software, provided as is and without warranty. <a href="/#boundaries">Read the boundaries</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+.cloudflare/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+dist/
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+npm-debug.log*
+# Local WordPress snapshots and migration notes are not build inputs.
+/content/raw/
+/content/MIGRATION-REPORT.md
