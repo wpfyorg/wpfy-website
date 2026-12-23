@@ -429,7 +429,15 @@ button { font: inherit; color: inherit; }
   gap: clamp(24px, 4vw, 64px);
   margin-top: 32px;
 }
-.site-features h3 { font-size: 1.18rem; }
+.site-features h3 { display: flex; align-items: center; gap: 10px; font-size: 1.18rem; }
+.site-features h3 svg {
+  flex: none;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .site-features p { margin-top: 8px; color: var(--muted); }
 
 /* 11. Panel options (comparison cards)
