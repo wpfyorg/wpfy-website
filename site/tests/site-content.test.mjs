@@ -1,11 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SITE_DIR } from "./helpers.mjs";
 
 const DEPLOY = "https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare";
 const read = (p) => readFileSync(join(SITE_DIR, p), "utf8");
+
+test("homepage stylesheet URL changes when site.css changes", () => {
+  const version = createHash("sha256").update(read("public/assets/css/site.css")).digest("hex").slice(0, 8);
+  const href = `href="/assets/css/site.css?v=${version}"`;
+  assert.ok(read("public/index.html").includes(href), `Update the homepage stylesheet to ${href}`);
+});
 
 test("every Install with Cloudflare CTA points at the one-click Cloudflare deploy URL", () => {
   for (const file of ["public/index.html", "public/install/index.html", "public/404.html", "worker/render.js"]) {
