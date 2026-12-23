@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WPFY — WordPress control panel &amp; CLI for Ubuntu VPS</title>
-  <meta name="description" content="WPFY is an open-source control panel and CLI for WordPress on your own Ubuntu VPS. Each site runs in its own Docker Compose stack with its own PHP version, database, HTTPS, and backups.">
+  <title>WPFY — WordPress control panel on Cloudflare, sites on your VPS</title>
+  <meta name="description" content="WPFY is an open-source control panel and CLI for WordPress. Deploy the panel to Cloudflare Workers + D1 in one click, connect one or more Ubuntu VPSs with the WPFY agent, and keep WordPress, PHP, MariaDB, and Redis on your own VPS.">
   <link rel="canonical" href="https://wpfy.org/">
   <meta name="theme-color" content="#f6f8fd">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WPFY">
-  <meta property="og:title" content="WPFY — WordPress infrastructure, on your own VPS">
-  <meta property="og:description" content="An open-source control panel and CLI for WordPress on Ubuntu VPS. One Docker Compose stack per site. The panel runs on your server; an optional Cloudflare dashboard is in preview.">
+  <meta property="og:title" content="WPFY — Panel on Cloudflare, WordPress on your VPS">
+  <meta property="og:description" content="Deploy the WPFY panel to Cloudflare Workers + D1 in one click and connect one or more Ubuntu VPSs. WordPress stays on your VPS, one Docker Compose stack per site.">
   <meta property="og:url" content="https://wpfy.org/">
   <meta property="og:image" content="https://wpfy.org/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WPFY — WordPress infrastructure, on your own VPS">
-  <meta name="twitter:description" content="Open-source control panel and CLI for WordPress on Ubuntu VPS. One Docker Compose stack per site.">
+  <meta name="twitter:title" content="WPFY — Panel on Cloudflare, WordPress on your VPS">
+  <meta name="twitter:description" content="Deploy the WPFY panel to Cloudflare Workers + D1 in one click. WordPress stays on your Ubuntu VPS.">
   <meta name="twitter:image" content="https://wpfy.org/assets/img/og.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@
     <div class="container announce__inner">
       <span class="announce__badge">Beta / RC</span>
       <span>WPFY is beta / RC software — test on a fresh VPS before production.</span>
-      <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">Release notes</a>
+      <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">Release notes</a>
     </div>
   </div>
 
@@ -69,7 +69,7 @@
           <li><a class="nav-link" href="https://docs.wpfy.org" rel="noopener">Docs</a></li>
         </ul>
         <div class="nav-cta">
-          <a class="btn btn--primary" href="/install/">Install with Cloudflare</a>
+          <a class="btn btn--primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
           <a class="btn btn--ghost" href="https://github.com/wpfyorg/wpfy" rel="noopener">View on GitHub</a>
         </div>
       </nav>
@@ -79,7 +79,7 @@
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.8 10.8 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
           View on GitHub
         </a>
-        <a class="btn btn--primary btn--sm" href="/install/">Install with Cloudflare</a>
+        <a class="btn btn--primary btn--sm" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
       </div>
 
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -99,9 +99,9 @@
             <span class="pill">Open source · AGPL-3.0-only</span>
           </div>
           <h1 class="hero__title" id="hero-title">WordPress infrastructure, <span class="hl">on your own VPS.</span></h1>
-          <p class="hero__lede">WPFY is an open-source control panel and CLI for Ubuntu VPS. Each WordPress site runs in its own Docker Compose stack — with its own PHP version, database, HTTPS, and backups. The panel runs on your server; an optional Cloudflare dashboard is in preview.</p>
+          <p class="hero__lede">WPFY is an open-source control panel and CLI for WordPress. Deploy the panel to Cloudflare Workers + D1 in one click, then manage one or more Ubuntu VPSs from it. Each WordPress site runs in its own Docker Compose stack — with its own PHP version, database, HTTPS, and backups — and WordPress stays on your VPS.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="/install/">
+            <a class="btn btn--primary btn--lg" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">
               Install with Cloudflare
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -117,21 +117,18 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-              No Cloudflare account needed for one server
+              Panel on Cloudflare Workers + D1
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-              Docker Compose per site
+              One panel for one or many VPSs
             </li>
           </ul>
         </div>
 
         <div class="hero__visual">
-          <img class="hero-art" src="/assets/img/hero-infrastructure.svg" width="760" height="640" fetchpriority="high" alt="Illustration: an optional Cloudflare dashboard in preview connects over outbound HTTPS to your Ubuntu VPS, which manages three Docker Compose site stacks.">
-          <a class="hero-shot" href="/assets/img/panel/wpfy-sites.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot of the WPFY panel Sites page">
-            <img src="/assets/img/panel/wpfy-sites.png" width="1200" height="850" fetchpriority="high" alt="WPFY panel Sites page listing demo WordPress and static sites with their PHP versions, status, and backup state.">
-          </a>
-          <span class="hero-chip hero-chip--panel">Local panel · demo sites</span>
+          <img class="hero-art" src="/assets/img/hero-infrastructure.svg" width="760" height="640" fetchpriority="high" alt="Illustration: the WPFY panel on Cloudflare Workers + D1 connects over outbound HTTPS to your Ubuntu VPS, which runs three Docker Compose WordPress site stacks.">
+          <span class="hero-chip hero-chip--panel">Panel on Cloudflare Workers + D1</span>
           <span class="hero-chip hero-chip--vps">WordPress stays on your VPS</span>
         </div>
       </div>
@@ -249,7 +246,7 @@
           <ul class="showcase__points">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-              <span>The installer pins v1.0.0 and checks the source archive against the published SHA-256.</span>
+              <span>Install from GitHub <code>main</code>, which includes the agent needed for the Cloudflare-hosted panel.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
@@ -279,14 +276,12 @@
               <div class="deck-step__head">
                 <span class="deck-step__num">01</span>
                 <span class="deck-step__title">Install WPFY</span>
-                <span class="deck-step__note">pinned · SHA-256 checked</span>
+                <span class="deck-step__note">agent-capable · main</span>
               </div>
-              <pre class="code-block"><code>curl -fsSLO https://raw.githubusercontent.com/wpfyorg/wpfy/v1.0.0/install.sh
-less install.sh
-
-sudo WPFY_REF=v1.0.0 \
-  WPFY_SOURCE_SHA256=df97207db347d03cc1d93348297419af4e08de32f7679685085cc5b61d83693a \
-  bash install.sh</code></pre>
+              <pre class="code-block"><code>git clone https://github.com/wpfyorg/wpfy.git
+cd wpfy
+less ./wpfy
+sudo bash ./wpfy</code></pre>
             </div>
             <div class="deck-step">
               <div class="deck-step__head">
@@ -319,84 +314,80 @@ wpfy site status example.com</code></pre>
     <section class="section section--white" id="panel-options" aria-labelledby="options-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow eyebrow--violet">Two ways to operate</span>
-          <h2 class="section-title" id="options-title">Choose how you run the panel</h2>
-          <p class="section-lede">Start with the built-in panel on a single VPS. When you need several servers in one view, the optional Cloudflare dashboard is in preview.</p>
+          <span class="eyebrow eyebrow--violet">One panel, one or many servers</span>
+          <h2 class="section-title" id="options-title">Run the panel on Cloudflare, WordPress on your VPS</h2>
+          <p class="section-lede">Deploy the panel to Cloudflare Workers + D1 in one click. Connect a single VPS or several; each server runs a small outbound agent and keeps serving WordPress locally.</p>
         </div>
 
         <div class="plans">
-          <article class="plan-card" data-reveal>
-            <div class="plan-card__top">
-              <span class="plan-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
-              </span>
-              <span class="plan-card__badge">Single VPS</span>
-            </div>
-            <h3>Built-in local panel</h3>
-            <p class="plan-card__lede">Ships with WPFY and runs on your server. No Cloudflare account required.</p>
-            <ul class="plan-list">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Open it over an SSH tunnel with <code>wpfy panel --local</code>, or publish it on a domain with <code>wpfy panel expose</code>.</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Exposing the panel checks DNS, named-user authentication, and TOTP enrollment before publishing.</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Manage sites, PHP, HTTPS, cache, backups, users, firewall, and diagnostics in one place.</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Runs without a Cloudflare account. The CLI and your sites keep working regardless.</span>
-              </li>
-            </ul>
-            <div class="plan-card__foot">
-              <a class="btn btn--dark" href="/install/">Install WPFY</a>
-              <span class="plan-card__fine">Best place to start</span>
-            </div>
-          </article>
-
           <article class="plan-card plan-card--featured" data-reveal>
             <div class="plan-card__top">
               <span class="plan-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .7-8.35 6 6 0 0 0-11.55-1.3A4.9 4.9 0 0 0 7.5 18.5Z"/><path d="M12 12v5m0 0-2-2m2 2 2-2"/></svg>
               </span>
-              <span class="plan-card__badge plan-card__badge--preview">Preview</span>
+              <span class="plan-card__badge">Recommended</span>
             </div>
-            <h3>Cloudflare dashboard</h3>
-            <p class="plan-card__lede">Optional management view for several VPSs, built on Workers and D1. Enroll servers from an existing dashboard.</p>
+            <h3>Cloudflare-hosted panel</h3>
+            <p class="plan-card__lede">Deploys to your Cloudflare account on Workers + D1. There is no panel server to maintain.</p>
             <ul class="plan-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Each enrolled server polls over outbound HTTPS, so there is no management port to expose.</span>
+                <span>One-click deploy from <code>main/cloudflare</code>; set a random <code>PANEL_PASSWORD</code> secret during the Cloudflare prompt.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Health checks are enabled by default; other operations require explicit permission on the VPS.</span>
+                <span>Manage one or multiple VPSs from one HTTPS panel. Servers poll outbound, so there is no management port to expose.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>Needs an agent-capable installation and an administrator invitation from an existing dashboard.</span>
+                <span>Health checks are enabled by default; other operations require explicit opt-in on the VPS with <code>--allow-operation</code>.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>WordPress traffic still goes to your VPS. Cloudflare doesn’t host your sites.</span>
+                <span>WordPress, PHP, MariaDB, and Redis still run on your VPSs. Cloudflare doesn’t host your sites.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-                <span>The preview agent and the local panel do not have identical capabilities.</span>
+                <span>Existing deployments protected by Cloudflare Access stay supported as an advanced setup.</span>
               </li>
             </ul>
             <div class="plan-card__foot">
-              <a class="btn btn--on-dark" href="https://github.com/wpfyorg/wpfy" rel="noopener">View the repository</a>
-              <span class="plan-card__fine">Agent on <code>main</code> · not in the v1.0.0 installer</span>
+              <a class="btn btn--on-dark" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
+              <span class="plan-card__fine">Workers + D1 · automatic migrations</span>
+            </div>
+          </article>
+
+          <article class="plan-card" data-reveal>
+            <div class="plan-card__top">
+              <span class="plan-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+              </span>
+              <span class="plan-card__badge plan-card__badge--preview">Deprecated</span>
+            </div>
+            <h3>VPS-hosted local panel</h3>
+            <p class="plan-card__lede">The built-in local panel is deprecated for new installs. Existing installations continue to work.</p>
+            <ul class="plan-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>No new local panel setup steps; this site no longer documents installing the panel on a VPS.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>Existing VPS-hosted panel installations are not broken by the move to Cloudflare.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span>New deployments should use the Cloudflare Workers + D1 panel.</span>
+              </li>
+            </ul>
+            <div class="plan-card__foot">
+              <a class="btn btn--dark" href="/install/#vps-setup">Set up a VPS agent</a>
+              <span class="plan-card__fine">Legacy installations still work</span>
             </div>
           </article>
         </div>
 
-        <p class="plans-note">WPFY is open source under AGPL-3.0-only. You bring your own VPS and domain.</p>
+        <p class="plans-note">WPFY is open source under AGPL-3.0-only. You bring your own VPS, domain, and Cloudflare account for the panel.</p>
       </div>
     </section>
 
@@ -434,18 +425,18 @@ wpfy site status example.com</code></pre>
               <span class="arch-point__num" aria-hidden="true">04</span>
               <div>
                 <h3>Optional dashboard, outbound only</h3>
-                <p>The preview agent on each VPS polls the Cloudflare dashboard over outbound HTTPS. WordPress traffic still goes to your VPS.</p>
+                <p>The panel runs on Cloudflare Workers + D1. Each VPS runs an agent that polls the panel over outbound HTTPS. WordPress traffic still goes to your VPS.</p>
               </div>
             </li>
           </ul>
 
           <p class="arch-footnote">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
-            <span>The built-in local panel needs no Cloudflare account. The Cloudflare dashboard (Workers + D1) is optional and in Preview.</span>
+            <span>The panel is hosted on Cloudflare Workers + D1. WordPress, PHP, MariaDB, and Redis stay on your VPS. Existing VPS-hosted local panels are deprecated but still work.</span>
           </p>
         </div>
 
-        <div class="arch-diagram" role="img" aria-label="Diagram: visitors connect over HTTPS to Traefik on the shared routing network, which forwards each domain to its own Nginx web container. Each site's private network holds WordPress and PHP, MariaDB, and optional Redis. An optional Cloudflare dashboard in preview reaches each VPS through an outbound HTTPS poll.">
+        <div class="arch-diagram" role="img" aria-label="Diagram: visitors connect over HTTPS to Traefik on the shared routing network, which forwards each domain to its own Nginx web container. Each site's private network holds WordPress and PHP, MariaDB, and optional Redis. The WPFY panel on Cloudflare Workers + D1 reaches each VPS through an outbound HTTPS poll.">
           <div class="arch-top">
             <span class="arch-pill arch-pill--visitors">Visitors</span>
             <span class="arch-link">HTTPS</span>
@@ -486,7 +477,7 @@ wpfy site status example.com</code></pre>
           </div>
           <div class="arch-dash">
             <span class="arch-dash__dot" aria-hidden="true"></span>
-            <span><strong>Optional Cloudflare dashboard</strong> <em>Preview</em> — each VPS polls outbound over HTTPS</span>
+            <span><strong>WPFY panel on Cloudflare</strong> <em>Workers + D1</em> — each VPS polls outbound over HTTPS</span>
           </div>
         </div>
       </div>
@@ -496,9 +487,9 @@ wpfy site status example.com</code></pre>
     <section class="section section--white" id="panel" aria-labelledby="panel-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow eyebrow--coral">Inside the panel</span>
-          <h2 class="section-title" id="panel-title">A real look at the local panel</h2>
-          <p class="section-lede">Screenshots from the local WPFY panel with demo sites. The demo runs without Docker, so sites appear as degraded. Select any screenshot to open it full size.</p>
+          <span class="eyebrow eyebrow--coral">Legacy local panel</span>
+          <h2 class="section-title" id="panel-title">A look at the deprecated local panel</h2>
+          <p class="section-lede">These are legacy screenshots of the deprecated VPS-hosted local panel with demo sites, kept for existing installations. New installs deploy the panel to Cloudflare Workers + D1 instead. The demo runs without Docker, so sites appear as degraded.</p>
         </div>
 
         <div class="gallery-grid">
@@ -506,46 +497,46 @@ wpfy site status example.com</code></pre>
             <a class="gallery-item__shot" href="/assets/img/panel/wpfy-sites.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Sites">
               <img src="/assets/img/panel/wpfy-sites.png" width="1200" height="850" loading="lazy" decoding="async" alt="WordPress and static sites with PHP versions and backup status">
             </a>
-            <figcaption><strong>Sites</strong><span>WordPress and static sites with PHP versions and backup status.</span></figcaption>
+            <figcaption><strong>Sites</strong><span>Legacy local panel: WordPress and static sites with PHP versions and backup status.</span></figcaption>
           </figure>
 
           <figure class="gallery-item" data-reveal>
             <a class="gallery-item__shot" href="/assets/img/panel/wpfy-create.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Create a site">
               <img src="/assets/img/panel/wpfy-create.png" width="1200" height="850" loading="lazy" decoding="async" alt="Choose a domain, PHP version, TLS, cache, and SFTP options">
             </a>
-            <figcaption><strong>Create a site</strong><span>Choose a domain, PHP version, TLS, cache, and SFTP options.</span></figcaption>
+            <figcaption><strong>Create a site</strong><span>Legacy local panel: choose a domain, PHP version, TLS, cache, and SFTP options.</span></figcaption>
           </figure>
 
           <figure class="gallery-item" data-reveal>
             <a class="gallery-item__shot" href="/assets/img/panel/wpfy-backup.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Remote backups">
               <img src="/assets/img/panel/wpfy-backup.png" width="1200" height="850" loading="lazy" decoding="async" alt="Configure S3-compatible storage, schedules, and retention">
             </a>
-            <figcaption><strong>Remote backups</strong><span>Configure S3-compatible storage, schedules, and retention.</span></figcaption>
+            <figcaption><strong>Remote backups</strong><span>Legacy local panel: configure S3-compatible storage, schedules, and retention.</span></figcaption>
           </figure>
 
           <figure class="gallery-item" data-reveal>
             <a class="gallery-item__shot" href="/assets/img/panel/wpfy-users.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Users and roles">
               <img src="/assets/img/panel/wpfy-users.png" width="1200" height="850" loading="lazy" decoding="async" alt="Administrator and site manager accounts with site assignments">
             </a>
-            <figcaption><strong>Users and roles</strong><span>Administrator and site manager accounts with site assignments.</span></figcaption>
+            <figcaption><strong>Users and roles</strong><span>Legacy local panel: administrator and site manager accounts with site assignments.</span></figcaption>
           </figure>
 
           <figure class="gallery-item" data-reveal>
             <a class="gallery-item__shot" href="/assets/img/panel/wpfy-events.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Event history">
               <img src="/assets/img/panel/wpfy-events.png" width="1200" height="850" loading="lazy" decoding="async" alt="Filter recent sign-ins and site operations by outcome">
             </a>
-            <figcaption><strong>Event history</strong><span>Filter recent sign-ins and site operations by outcome.</span></figcaption>
+            <figcaption><strong>Event history</strong><span>Legacy local panel: filter recent sign-ins and site operations by outcome.</span></figcaption>
           </figure>
 
           <figure class="gallery-item" data-reveal>
             <a class="gallery-item__shot" href="/assets/img/panel/wpfy-login.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Sign in">
-              <img src="/assets/img/panel/wpfy-login.png" width="1200" height="850" loading="lazy" decoding="async" alt="Sign in to the local WPFY panel">
+              <img src="/assets/img/panel/wpfy-login.png" width="1200" height="850" loading="lazy" decoding="async" alt="Legacy local WPFY panel sign-in screen">
             </a>
-            <figcaption><strong>Sign in</strong><span>Sign in to the local WPFY panel.</span></figcaption>
+            <figcaption><strong>Sign in</strong><span>Legacy local panel sign-in screen.</span></figcaption>
           </figure>
         </div>
 
-        <p class="gallery-note">Local panel with demo sites. The demo runs without Docker, so sites appear as degraded. Click any screenshot to enlarge it.</p>
+        <p class="gallery-note">Legacy screenshots — VPS-hosted local panel (deprecated). The demo runs without Docker, so sites appear as degraded. Click any screenshot to enlarge it.</p>
       </div>
     </section>
 
@@ -553,18 +544,18 @@ wpfy site status example.com</code></pre>
     <section class="cta-band" aria-labelledby="cta-title">
       <div class="container cta-band__inner">
         <div>
-          <span class="eyebrow eyebrow--on-dark">Start on a fresh VPS</span>
+          <span class="eyebrow eyebrow--on-dark">Deploy in one click</span>
           <h2 id="cta-title">Bring your own server. Keep your WordPress.</h2>
-          <p class="cta-band__lede">WPFY installs on a fresh Ubuntu 24.04 VPS with sudo access. Point your domain’s A record at the server, allow inbound HTTP and HTTPS on ports 80 and 443, and follow the install guide.</p>
+          <p class="cta-band__lede">Deploy the WPFY panel to Cloudflare Workers + D1, then install the agent on one or more fresh Ubuntu 24.04 VPSs with sudo access. Point your domain’s A record at the server, allow inbound HTTP and HTTPS on ports 80 and 443, and follow the VPS setup guide.</p>
         </div>
         <div class="cta-band__actions">
-          <a class="btn btn--light btn--lg" href="/install/">
+          <a class="btn btn--light btn--lg" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">
             Install with Cloudflare
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn--on-dark btn--lg" href="https://docs.wpfy.org" rel="noopener">Read the docs</a>
         </div>
-        <p class="cta-band__fine">The Cloudflare dashboard is optional and in Preview. The local panel runs on your server without a Cloudflare account, and WordPress traffic always goes to your VPS.</p>
+        <p class="cta-band__fine">Cloudflare hosts the panel and its D1 database only. WordPress traffic always goes to your VPS. Existing VPS-hosted local panels still work but are deprecated.</p>
       </div>
     </section>
 
@@ -613,9 +604,9 @@ wpfy site status example.com</code></pre>
               <span class="boundary-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .7-8.35 6 6 0 0 0-11.55-1.3A4.9 4.9 0 0 0 7.5 18.5Z"/><path d="M9 9.5 7.5 8M15 9.5 16.5 8"/></svg>
               </span>
-              <h3>Cloudflare dashboard is Preview</h3>
+              <h3>Panel on Cloudflare, sites on VPS</h3>
             </div>
-            <p>The VPS agent is on <code>main</code>, not in the v1.0.0 installer. It needs an agent-capable install and an invitation from an existing dashboard, and it doesn’t match every local panel capability.</p>
+            <p>Cloudflare Workers + D1 host the panel and its database only. WordPress, PHP, MariaDB, and Redis stay on your VPS. The VPS agent polls outbound over HTTPS; health checks are on by default and other operations need <code>--allow-operation</code>.</p>
           </article>
 
           <article class="boundary-card" data-reveal>
@@ -633,13 +624,13 @@ wpfy site status example.com</code></pre>
               <span class="boundary-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
               </span>
-              <h3>Release validation gaps</h3>
+              <h3>Active development</h3>
             </div>
-            <p>The <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">v1.0.0 release notes</a> list gaps including real-provider S3 testing, auth under distributed load, external IPv4 bans, and the domainless panel on dual-stack hosts.</p>
+            <p>WPFY is beta / RC software. Check the <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">release notes</a> and repository for current known gaps before relying on it in production.</p>
           </article>
         </div>
 
-        <p class="boundaries__foot">Full live-testing notes and known gaps are in the <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">v1.0.0 release notes</a>.</p>
+        <p class="boundaries__foot">Release notes and known gaps are in the <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">WPFY release notes</a>.</p>
       </div>
     </section>
 
@@ -671,7 +662,7 @@ wpfy site status example.com</code></pre>
               </button>
             </h3>
             <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
-              <p>WPFY is open source under AGPL-3.0-only. You run it on your own VPS with your own domain — there is no licence key to enter and no hosted account to create before you install.</p>
+              <p>WPFY is open source under AGPL-3.0-only. You run WordPress on your own VPS and deploy the panel to your own Cloudflare account — there is no licence key to enter and no WPFY account to create.</p>
             </div>
           </div>
 
@@ -683,7 +674,7 @@ wpfy site status example.com</code></pre>
               </button>
             </h3>
             <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
-              <p>No. WordPress, PHP, MariaDB, and Redis run in Docker Compose projects on your VPS. The optional Cloudflare dashboard is a management view in Preview, built on Workers and D1, that enrolled servers poll over outbound HTTPS.</p>
+              <p>No. Cloudflare Workers + D1 host only the WPFY panel and its database. WordPress, PHP, MariaDB, and Redis run in Docker Compose projects on your VPS, and each enrolled server polls the panel over outbound HTTPS.</p>
             </div>
           </div>
 
@@ -695,7 +686,7 @@ wpfy site status example.com</code></pre>
               </button>
             </h3>
             <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
-              <p>No. On a single VPS, the built-in panel runs on the server and needs no Cloudflare account. A Cloudflare account is only relevant if you use the optional preview dashboard or request wildcard certificates, which require Cloudflare DNS.</p>
+              <p>Yes, to deploy the Cloudflare-hosted panel you use your own Cloudflare account, where the Worker and D1 database run. Cloudflare DNS for WordPress is optional, but wildcard certificates require Cloudflare DNS. Existing VPS-hosted local panels still work without Cloudflare, but local install is deprecated.</p>
             </div>
           </div>
 
@@ -707,7 +698,7 @@ wpfy site status example.com</code></pre>
               </button>
             </h3>
             <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
-              <p>WPFY is beta / RC software. The v1.0.0 release notes describe live testing on Ubuntu 24.04 and the gaps that remain. Test it on a fresh VPS before production use, and keep independent backups of anything you can’t afford to lose.</p>
+              <p>WPFY is beta / RC software. The <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">release notes</a> describe live testing on Ubuntu 24.04 and the gaps that remain. Test it on a fresh VPS before production use, and keep independent backups of anything you can’t afford to lose.</p>
             </div>
           </div>
 
@@ -755,7 +746,7 @@ wpfy site status example.com</code></pre>
               </button>
             </h3>
             <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
-              <p>The agent is on <code>main</code>, not in the v1.0.0 installer. Choose <strong>Add server</strong> in an existing dashboard and copy the server ID and single-use enrollment token. Then run <code>python3 -m wpfy.agent enroll</code> with the Python environment that contains WPFY, enter the token at the prompt, run one poll with <code>python3 -m wpfy.agent run --once</code>, and check that the server and its sites appear.</p>
+              <p>Deploy the panel with <strong>Install with Cloudflare</strong> and set a random <code>PANEL_PASSWORD</code> secret during the prompt. On the VPS, install agent-capable WPFY from GitHub <code>main</code> — not v1.0.0 — then choose <strong>Add server</strong> in the panel and copy the generated command: <code>sudo /opt/wpfy/venv/bin/python -m wpfy.agent enroll --url ... --server-id ...</code>. Enter the single-use token at the prompt, then run <code>sudo /opt/wpfy/venv/bin/python -m wpfy.agent run</code>. Health checks are enabled by default; add <code>--allow-operation</code> to opt in to other operations.</p>
             </div>
           </div>
         </div>
@@ -804,7 +795,7 @@ wpfy site status example.com</code></pre>
           <a class="brand" href="/" aria-label="WPFY home">
             <img src="/assets/img/wpfy-logo-dark.svg" alt="WPFY" width="76" height="34">
           </a>
-          <p class="footer-tagline">Open-source WordPress control panel and CLI for Ubuntu VPS. One Docker Compose stack per site, on infrastructure you control.</p>
+          <p class="footer-tagline">Open-source WordPress control panel and CLI. Panel on Cloudflare Workers + D1; WordPress on your Ubuntu VPS.</p>
           <div class="footer-status">
             <span class="pill pill--beta">Beta / RC</span>
             <span class="pill pill--plain">AGPL-3.0-only</span>

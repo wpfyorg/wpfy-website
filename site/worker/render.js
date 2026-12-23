@@ -15,7 +15,7 @@ export function renderHeader(active = "") {
     <div class="container announce__inner">
       <span class="announce__badge">Beta / RC</span>
       <span>WPFY is beta / RC software — test on a fresh Ubuntu 24.04 VPS before production.</span>
-      <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">Release notes</a>
+      <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">Release notes</a>
     </div>
   </div>
 
@@ -35,7 +35,7 @@ export function renderHeader(active = "") {
           <li><a class="nav-link" href="https://docs.wpfy.org" rel="noopener">Docs</a></li>
         </ul>
         <div class="nav-cta">
-          <a class="btn btn--primary" href="/install/">Install with Cloudflare</a>
+          <a class="btn btn--primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
           <a class="btn btn--ghost" href="https://github.com/wpfyorg/wpfy" rel="noopener">View on GitHub</a>
         </div>
       </nav>
@@ -45,7 +45,7 @@ export function renderHeader(active = "") {
           ${GITHUB_ICON}
           View on GitHub
         </a>
-        <a class="btn btn--primary btn--sm" href="/install/">Install with Cloudflare</a>
+        <a class="btn btn--primary btn--sm" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
       </div>
 
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -63,7 +63,7 @@ export function renderFooter() {
           <a class="brand" href="/" aria-label="WPFY home">
             <img src="/assets/img/wpfy-logo-dark.svg" alt="WPFY" width="76" height="34" loading="lazy">
           </a>
-          <p class="footer-tagline">Open-source WordPress control panel and CLI for Ubuntu VPS. One Docker Compose stack per site, on infrastructure you control.</p>
+          <p class="footer-tagline">Open-source WordPress control panel and CLI. Panel on Cloudflare Workers + D1; WordPress on your Ubuntu VPS.</p>
           <div class="footer-status">
             <span class="pill pill--beta">Beta / RC</span>
             <span class="pill pill--plain">AGPL-3.0-only</span>
@@ -264,7 +264,7 @@ export function renderBlogList({ posts = [], page = 1, totalPages = 1, total = 0
         <span class="empty-state__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
         <h2>No posts yet</h2>
         <p>New articles will appear here as soon as they are published. In the meantime, explore the product or install guide.</p>
-        <a class="btn btn--primary" href="/install/">Install WPFY</a>
+        <a class="btn btn--primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
       </div>`
           : `${first ? `<div class="blog-list">${postCard(first)}</div>` : ""}
       ${rest.length ? `<div class="blog-grid" style="margin-top:26px">${rest.map((p) => postCard(p)).join("\n")}</div>` : ""}

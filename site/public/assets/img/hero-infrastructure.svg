@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" role="img" aria-labelledby="heroTitle heroDesc" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
   <title id="heroTitle">WPFY hosting infrastructure illustration</title>
-  <desc id="heroDesc">An optional Cloudflare dashboard in preview connects over outbound HTTPS to your Ubuntu VPS. The WPFY panel runs on the VPS and manages three Docker Compose site stacks: demo-shop.test, demo-blog.test and demo-static.test. A real screenshot of the local WPFY panel sits in front of the illustration.</desc>
+  <desc id="heroDesc">The WPFY panel on Cloudflare Workers + D1 connects over outbound HTTPS to your Ubuntu VPS, which manages three Docker Compose site stacks: demo-shop.test, demo-blog.test and demo-static.test. WordPress stays on the VPS.</desc>
   <defs>
     <linearGradient id="gBlobViolet" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/>
@@ -54,7 +54,7 @@
   <path d="M34 600h18M43 591v18" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
   <path d="M696 600h18M705 591v18" stroke="#ff7759" stroke-width="4" stroke-linecap="round" opacity=".8"/>
 
-  <!-- optional Cloudflare dashboard cloud -->
+  <!-- Cloudflare-hosted panel cloud -->
   <g filter="url(#soft)">
     <circle cx="104" cy="118" r="30" fill="#fff"/>
     <circle cx="144" cy="96" r="40" fill="#fff"/>
@@ -66,7 +66,7 @@
     <path d="M8 19h17a7 7 0 0 0 1-14 10 10 0 0 0-19-2A8 8 0 0 0 8 19z" fill="#ff7759"/>
   </g>
   <text x="184" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#0e1424">Cloudflare edge</text>
-  <text x="184" y="149" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.3" fill="#6d28d9">DASHBOARD · PREVIEW</text>
+  <text x="184" y="149" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.3" fill="#6d28d9">PANEL · WORKERS + D1</text>
 
   <!-- Workers + D1 chip -->
   <rect x="148" y="176" width="132" height="26" rx="13" fill="#fff" stroke="#e3e8f7"/>
@@ -115,7 +115,7 @@
   <!-- panel command pill -->
   <rect x="74" y="506" width="132" height="34" rx="10" fill="#0a1330" stroke="#33437d"/>
   <circle cx="88" cy="523" r="3.5" fill="#34d399"/>
-  <text x="98" y="526.5" font-size="9.5" font-weight="500" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">wpfy panel --local</text>
+  <text x="98" y="526.5" font-size="9.5" font-weight="500" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">wpfy agent run</text>
 
   <!-- reserved panel screenshot stage -->
   <rect x="286" y="136" width="448" height="326" rx="34" fill="url(#gZone)" opacity=".7"/>

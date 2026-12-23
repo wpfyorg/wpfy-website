@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install WPFY with Cloudflare — WPFY</title>
-  <meta name="description" content="Install WPFY on a fresh Ubuntu 24.04 VPS with the pinned v1.0.0 installer, optionally use Cloudflare DNS for WordPress and wildcard SSL, and learn the honest status of the Cloudflare control-plane preview.">
+  <meta name="description" content="Deploy the WPFY panel to Cloudflare Workers + D1 in one click, set a random PANEL_PASSWORD secret, sign in with HTTPS Basic auth as admin, and connect one or more Ubuntu VPSs with the WPFY agent. WordPress stays on your VPS.">
   <link rel="canonical" href="https://wpfy.org/install/">
   <meta name="theme-color" content="#f6f8fd">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -12,11 +12,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WPFY">
   <meta property="og:title" content="Install WPFY with Cloudflare — WPFY">
-  <meta property="og:description" content="Run WordPress on your own Ubuntu VPS. Cloudflare DNS is optional; the Cloudflare control plane is an invitation-only preview, not hosted WordPress.">
+  <meta property="og:description" content="Deploy the WPFY panel to Cloudflare Workers + D1 in one click, then connect your Ubuntu VPSs with the WPFY agent. WordPress stays on your VPS.">
   <meta property="og:url" content="https://wpfy.org/install/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Install WPFY with Cloudflare — WPFY">
-  <meta name="twitter:description" content="Run WordPress on your own Ubuntu VPS. Cloudflare DNS is optional; the Cloudflare control plane is an invitation-only preview.">
+  <meta name="twitter:description" content="Deploy the WPFY panel to Cloudflare Workers + D1 in one click, then connect your Ubuntu VPSs with the WPFY agent. WordPress stays on your VPS.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
     <div class="container announce__inner">
       <span class="announce__badge">Beta / RC</span>
       <span>WPFY is beta / RC software — test on a fresh Ubuntu 24.04 VPS before production.</span>
-      <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">Release notes</a>
+      <a href="https://github.com/wpfyorg/wpfy/releases" rel="noopener">Release notes</a>
     </div>
   </div>
 
@@ -53,7 +53,7 @@
           <li><a class="nav-link" href="https://docs.wpfy.org" rel="noopener">Docs</a></li>
         </ul>
         <div class="nav-cta">
-          <a class="btn btn--primary" href="/install/">Install with Cloudflare</a>
+          <a class="btn btn--primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
           <a class="btn btn--ghost" href="https://github.com/wpfyorg/wpfy" rel="noopener">View on GitHub</a>
         </div>
       </nav>
@@ -63,7 +63,7 @@
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.8 10.8 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
           View on GitHub
         </a>
-        <a class="btn btn--primary btn--sm" href="/install/" aria-current="page">Install with Cloudflare</a>
+        <a class="btn btn--primary btn--sm" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
       </div>
 
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -78,24 +78,24 @@
       <div class="container">
         <p class="eyebrow">Install WPFY</p>
         <h1 class="install-hero__title" id="install-title">Install WPFY with Cloudflare</h1>
-        <p class="install-hero__lede">Run WordPress on your own Ubuntu VPS. Use the pinned v1.0.0 installer for a stable setup, optionally put Cloudflare DNS in front of your domain, and connect to the Cloudflare control plane only if you have been invited to an existing dashboard. <strong>WPFY does not host WordPress on Cloudflare.</strong></p>
+        <p class="install-hero__lede">Deploy the WPFY panel to Cloudflare Workers + D1 in one click, then connect one or more Ubuntu VPSs with the WPFY agent. <strong>Cloudflare hosts the panel and its database; WordPress, PHP, MariaDB, and Redis stay on your VPS.</strong></p>
         <div class="install-hero__actions">
-          <a class="btn btn--primary btn--lg" href="#stable-install">Start with v1.0.0</a>
-          <a class="btn btn--ghost btn--lg" href="#cloudflare-dns">Cloudflare DNS setup</a>
-          <a class="btn btn--ghost btn--lg" href="#control-plane-preview">Control-plane preview</a>
+          <a class="btn btn--primary btn--lg" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
+          <a class="btn btn--ghost btn--lg" href="#vps-setup">VPS agent setup</a>
+          <a class="btn btn--ghost btn--lg" href="#cloudflare-dns">Cloudflare DNS</a>
         </div>
         <dl class="install-facts">
           <div>
-            <dt>Available now</dt>
-            <dd>v1.0.0 installer for a fresh Ubuntu 24.04 VPS, pinned by SHA-256</dd>
+            <dt>Panel</dt>
+            <dd>Cloudflare Workers + D1, deployed in one click with automatic migrations</dd>
           </div>
           <div>
-            <dt>Optional</dt>
-            <dd>Cloudflare DNS and proxy for WordPress; wildcard SSL requires Cloudflare DNS</dd>
+            <dt>WordPress</dt>
+            <dd>Stays on one or more Ubuntu 24.04 VPSs, managed by the WPFY agent</dd>
           </div>
           <div>
-            <dt>Not public yet</dt>
-            <dd>Hosted Cloudflare dashboard, one-click deploy, or a Cloudflare-hosted WordPress control plane</dd>
+            <dt>Sign in</dt>
+            <dd>HTTPS Basic auth · username <code class="install-inline-code">admin</code> · your <code class="install-inline-code">PANEL_PASSWORD</code> secret</dd>
           </div>
         </dl>
       </div>
@@ -105,38 +105,95 @@
       <div class="container">
         <div class="install-section-head">
           <p class="eyebrow eyebrow--violet">Choose your route</p>
-          <h2 class="install-section-title" id="routes-title">Three routes, clearly labeled</h2>
-          <p class="install-section-lede">Most operators only need the first route. Cloudflare DNS is optional, and the Cloudflare control plane is a preview that is not part of the v1.0.0 installer.</p>
+          <h2 class="install-section-title" id="routes-title">One-click panel, then connect your VPSs</h2>
+          <p class="install-section-lede">The panel deploys to Cloudflare Workers + D1. WordPress, PHP, MariaDB, and Redis stay on your Ubuntu VPSs, where a small agent polls the panel over outbound HTTPS.</p>
         </div>
         <ul class="install-routes">
           <li class="install-route install-route--stable">
-            <span class="pill">Recommended · Stable</span>
-            <h3>Fresh Ubuntu 24.04 VPS + v1.0.0 installer</h3>
-            <p>Install Docker Engine, Docker Compose, Traefik, and the WPFY CLI from the pinned v1.0.0 source archive, then create your first WordPress site.</p>
-            <a class="text-link" href="#stable-install">Go to the stable install <span aria-hidden="true">→</span></a>
+            <span class="pill">Recommended · One click</span>
+            <h3>Deploy the Cloudflare-hosted panel</h3>
+            <p>Deploy the panel to Workers + D1 from <code>main/cloudflare</code>. Set a random <code>PANEL_PASSWORD</code> secret during the Cloudflare prompt, then sign in at your workers.dev URL as <code>admin</code>.</p>
+            <a class="text-link" href="#cloudflare-deploy">Deploy the panel <span aria-hidden="true">→</span></a>
           </li>
           <li class="install-route install-route--dns">
-            <span class="pill install-pill--violet">Optional · DNS</span>
+            <span class="pill install-pill--violet">VPS · Agent</span>
+            <h3>Install the WPFY agent on each VPS</h3>
+            <p>Use an agent-capable install from GitHub <code>main</code> — not v1.0.0. Prepare the shared stack, create a site, then enroll the server with the command generated by <strong>Add server</strong>.</p>
+            <a class="text-link" href="#vps-setup">Set up a VPS <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="install-route install-route--preview">
+            <span class="pill pill--beta">Optional · DNS</span>
             <h3>Cloudflare DNS for WordPress</h3>
             <p>Point your domain at your VPS through Cloudflare, proxied or DNS-only. Required only for wildcard Let’s Encrypt certificates via DNS-01.</p>
             <a class="text-link" href="#cloudflare-dns">Configure Cloudflare DNS <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="install-route install-route--preview">
-            <span class="pill pill--beta">Preview · Invite only</span>
-            <h3>Cloudflare control-plane agent</h3>
-            <p>The public repository on <code>main</code> contains the outbound VPS agent, not the Worker dashboard. Enrollment requires an existing dashboard and an administrator invitation.</p>
-            <a class="text-link" href="#control-plane-preview">Read the preview steps <span aria-hidden="true">→</span></a>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="install-section section--soft" id="stable-install" aria-labelledby="stable-title">
+    <section class="install-section section--soft" id="cloudflare-deploy" aria-labelledby="deploy-title">
       <div class="container">
         <div class="install-section-head">
-          <p class="eyebrow">Route 1 · Stable</p>
-          <h2 class="install-section-title" id="stable-title">Install v1.0.0 on a fresh Ubuntu 24.04 VPS</h2>
-          <p class="install-section-lede">This is the supported path today. The installer pins <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">v1.0.0</a> and checks the source archive against the SHA-256 published with that release.</p>
+          <p class="eyebrow">Route 1 · Recommended</p>
+          <h2 class="install-section-title" id="deploy-title">Deploy the panel to Cloudflare Workers + D1</h2>
+          <p class="install-section-lede">The Install with Cloudflare button opens Cloudflare’s deploy flow for the panel in the WPFY repository. The Worker and its D1 database run in your Cloudflare account. <strong>Cloudflare does not host WordPress.</strong></p>
+        </div>
+
+        <div class="callout">
+          <p class="callout__title">One click, no panel server to maintain</p>
+          <p>Cloudflare prompts for a <code class="install-inline-code">PANEL_PASSWORD</code> secret during setup. Generate a random value of at least 24 characters locally — for example with <code class="install-inline-code">openssl rand -hex 32</code> — and keep it in your password manager. Never commit it to git or paste it into the repository.</p>
+        </div>
+
+        <ol class="install-steps install-steps--spaced">
+          <li class="install-step">
+            <h3>Open the Cloudflare deploy flow</h3>
+            <p>Select <strong>Install with Cloudflare</strong>. Cloudflare deploys from <a href="https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">github.com/wpfyorg/wpfy/tree/main/cloudflare</a> and provisions the Worker and D1 database in your account.</p>
+            <div class="install-cmd">
+              <div class="install-cmd-head">
+                <span class="install-cmd-label">Deploy the panel</span>
+                <a class="btn btn--primary btn--sm" href="https://deploy.workers.cloudflare.com/?url=https://github.com/wpfyorg/wpfy/tree/main/cloudflare" rel="noopener">Install with Cloudflare</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="install-step">
+            <h3>Set the <code class="install-inline-code">PANEL_PASSWORD</code> secret when prompted</h3>
+            <p>Generate a random password of at least 24 characters on your workstation, then enter it when Cloudflare asks for the <code class="install-inline-code">PANEL_PASSWORD</code> secret. Keep it private; it is stored as a Cloudflare secret, not in git.</p>
+            <div class="install-cmd">
+              <div class="install-cmd-head">
+                <span class="install-cmd-label">Generate a random password</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-password" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code id="cmd-password">openssl rand -hex 32</code></pre>
+            </div>
+            <p class="install-note">Use the full output (64 hex characters, well above the 24-character minimum). Never commit <code class="install-inline-code">PANEL_PASSWORD</code> or paste it into a repository, issue, or log.</p>
+          </li>
+
+          <li class="install-step">
+            <h3>Deploy and open your workers.dev URL</h3>
+            <p>Finish the deploy flow and open the <code class="install-inline-code">https://&lt;your-worker&gt;.workers.dev</code> URL Cloudflare gives you. D1 migrations run automatically — there is no separate migration command to run.</p>
+          </li>
+
+          <li class="install-step">
+            <h3>Sign in with HTTPS Basic auth</h3>
+            <p>When your browser prompts for HTTPS Basic authentication, enter username <code class="install-inline-code">admin</code> and the <code class="install-inline-code">PANEL_PASSWORD</code> you set during deployment. Treat these credentials like any other administrator password.</p>
+          </li>
+
+          <li class="install-step">
+            <h3>Connect one or more VPSs</h3>
+            <p>In the panel, choose <strong>Add server</strong> and copy the generated enrollment command. Run it on the VPS as described in the <a href="#vps-setup">VPS agent setup</a> below, then run the agent. Repeat for each server you want to manage from the same panel.</p>
+            <p class="install-note">Existing deployments that protect the panel with Cloudflare Access stay supported as an <a href="#advanced-access">advanced setup</a>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="install-section" id="vps-setup" aria-labelledby="vps-title">
+      <div class="container">
+        <div class="install-section-head">
+          <p class="eyebrow">Route 2 · VPS agent</p>
+          <h2 class="install-section-title" id="vps-title">Install the WPFY agent on each Ubuntu VPS</h2>
+          <p class="install-section-lede">WordPress stays on your VPS. Use a real agent-capable WPFY install from GitHub <code class="install-inline-code">main</code> — not v1.0.0 — then enroll the server with the command generated by the panel.</p>
         </div>
 
         <div class="install-panel install-panel--prereq">
@@ -149,33 +206,21 @@
           </ul>
         </div>
 
-        <ol class="install-steps">
+        <ol class="install-steps install-steps--spaced">
           <li class="install-step">
-            <h3>Download and review the installer</h3>
-            <p>Always read the script before running it with <code class="install-inline-code">sudo</code>. This pins the reviewed v1.0.0 tag rather than mutable <code class="install-inline-code">main</code>.</p>
+            <h3>Clone WPFY from <code class="install-inline-code">main</code> and run the installer</h3>
+            <p>Always review the script before running it with <code class="install-inline-code">sudo</code>. Clone <code class="install-inline-code">main</code> so the installation includes the agent; the v1.0.0 installer does not include it.</p>
             <div class="install-cmd">
               <div class="install-cmd-head">
-                <span class="install-cmd-label">Download + review</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-download" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-download">curl -fsSLO https://raw.githubusercontent.com/wpfyorg/wpfy/v1.0.0/install.sh
-less install.sh</code></pre>
-            </div>
-          </li>
-
-          <li class="install-step">
-            <h3>Run the pinned installer</h3>
-            <p>The installer sets up Docker Engine, Docker Compose, and the WPFY CLI. For a preview of the steps without changing the server, add <code class="install-inline-code">--dry-run</code> after <code class="install-inline-code">install.sh</code>. Installation logs go to <code class="install-inline-code">/var/log/wpfy/install.log</code>.</p>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">Install v1.0.0 with checksum</span>
+                <span class="install-cmd-label">Clone from main + install</span>
                 <button type="button" class="copy-btn" data-copy-target="cmd-install" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
               </div>
-              <pre><code id="cmd-install">sudo WPFY_REF=v1.0.0 \
-  WPFY_SOURCE_SHA256=df97207db347d03cc1d93348297419af4e08de32f7679685085cc5b61d83693a \
-  bash install.sh</code></pre>
+              <pre><code id="cmd-install">git clone https://github.com/wpfyorg/wpfy.git
+cd wpfy
+less ./wpfy
+sudo bash ./wpfy</code></pre>
             </div>
-            <p class="install-note">Dry-run preview: <code class="install-inline-code">sudo WPFY_REF=v1.0.0 WPFY_SOURCE_SHA256=df97207db347d03cc1d93348297419af4e08de32f7679685085cc5b61d83693a bash install.sh --dry-run</code></p>
+            <p class="install-note">The installer sets up Docker Engine, Docker Compose, and the WPFY CLI.</p>
           </li>
 
           <li class="install-step">
@@ -203,16 +248,42 @@ wpfy stack install --nginx --php 8.3 --mariadb --wpcli</code></pre>
 wpfy site status example.com</code></pre>
             </div>
           </li>
+
+          <li class="install-step">
+            <h3>Add the server in the panel and copy the command</h3>
+            <p>In the Cloudflare-hosted panel, choose <strong>Add server</strong> and copy the generated enrollment command. Replace the placeholder URL and server ID with the values shown there. Enter the single-use token at the prompt when asked — never put it in command-line arguments, URLs, tickets, or logs.</p>
+            <div class="install-cmd">
+              <div class="install-cmd-head">
+                <span class="install-cmd-label">Enroll this VPS</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-agent-enroll" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code id="cmd-agent-enroll">sudo /opt/wpfy/venv/bin/python -m wpfy.agent enroll --url https://panel.example.com --server-id SERVER_UUID</code></pre>
+            </div>
+            <p class="install-note"><code class="install-inline-code">https://panel.example.com</code> is a placeholder for your own workers.dev panel URL, not a public WPFY endpoint.</p>
+          </li>
+
+          <li class="install-step">
+            <h3>Run the agent</h3>
+            <p>Start the agent on the VPS and keep it running under your service manager. Health checks are enabled by default; other operations require explicit opt-in on the VPS with <code class="install-inline-code">--allow-operation</code>.</p>
+            <div class="install-cmd">
+              <div class="install-cmd-head">
+                <span class="install-cmd-label">Run the agent</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-agent-run" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
+              </div>
+              <pre><code id="cmd-agent-run">sudo /opt/wpfy/venv/bin/python -m wpfy.agent run</code></pre>
+            </div>
+            <p class="install-note">To opt in to operations beyond health checks, append <code class="install-inline-code">--allow-operation</code> to the run command. Each enrolled server polls the panel over outbound HTTPS, so you do not need to expose a management port. The local CLI and running WordPress sites remain available if the panel is offline.</p>
+          </li>
         </ol>
 
-        <p class="install-note install-note--after">Reference: <a href="https://github.com/wpfyorg/wpfy#quick-start" rel="noopener">Quick start in the public README</a> · <a href="https://github.com/wpfyorg/wpfy/releases/tag/v1.0.0" rel="noopener">v1.0.0 release</a> · <a href="https://docs.wpfy.org/stack-commands/stack-install.html" rel="noopener">wpfy stack install docs</a> · <a href="https://docs.wpfy.org/site-commands/site-create.html" rel="noopener">wpfy site create docs</a></p>
+        <p class="install-note install-note--after">Reference: <a href="https://github.com/wpfyorg/wpfy#quick-start" rel="noopener">Quick start in the public README</a> · <a href="https://github.com/wpfyorg/wpfy/blob/main/src/wpfy/agent.py" rel="noopener">src/wpfy/agent.py on main</a> · <a href="https://docs.wpfy.org/stack-commands/stack-install.html" rel="noopener">wpfy stack install docs</a> · <a href="https://docs.wpfy.org/site-commands/site-create.html" rel="noopener">wpfy site create docs</a></p>
       </div>
     </section>
 
-    <section class="install-section" id="cloudflare-dns" aria-labelledby="dns-title">
+    <section class="install-section section--soft" id="cloudflare-dns" aria-labelledby="dns-title">
       <div class="container">
         <div class="install-section-head">
-          <p class="eyebrow eyebrow--violet">Route 2 · Optional</p>
+          <p class="eyebrow eyebrow--violet">Route 3 · Optional</p>
           <h2 class="install-section-title" id="dns-title">Use Cloudflare DNS for WordPress</h2>
           <p class="install-section-lede">Cloudflare can manage DNS and proxy HTTP traffic to your VPS. It does not run WordPress for you: the site containers, database, and TLS origin stay on your server.</p>
         </div>
@@ -278,101 +349,16 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
       </div>
     </section>
 
-    <section class="install-section section--soft" id="control-plane-preview" aria-labelledby="preview-title">
+    <section class="install-section" id="advanced-access" aria-labelledby="access-title">
       <div class="container">
         <div class="install-section-head">
-          <p class="eyebrow eyebrow--coral">Route 3 · Optional preview</p>
-          <h2 class="install-section-title" id="preview-title">Connect a VPS to an existing Cloudflare dashboard</h2>
-          <p class="install-section-lede">The Cloudflare control plane is a preview for operators who already have access to a deployed dashboard. It is not a public hosted service and is not part of the v1.0.0 installer.</p>
+          <p class="eyebrow">Advanced setup</p>
+          <h2 class="install-section-title" id="access-title">Existing Cloudflare Access deployments</h2>
+          <p class="install-section-lede">Existing panel deployments protected by Cloudflare Access stay supported. Access is an advanced setup for operators who already use it, and there is no migration required.</p>
         </div>
-
-        <div class="callout callout--warn">
-          <p class="callout__title">Preview — not part of v1.0.0 and not publicly deployable</p>
-          <p>The public repository on <code class="install-inline-code">main</code> contains the outbound VPS agent, <strong>not the Worker dashboard</strong>. The controller Worker is private and is not published for public use. There is no public one-click Cloudflare deploy button, and Cloudflare does not host WordPress or provide a public WPFY control plane.</p>
-          <p>Enrollment only works if an administrator has already invited you to an existing dashboard and your VPS runs an <strong>agent-capable installation</strong> (the agent is on <code class="install-inline-code">main</code> and is not installed by the v1.0.0 installer).</p>
-        </div>
-
-        <ol class="install-steps install-steps--spaced">
-          <li class="install-step">
-            <h3>Get a server ID and single-use token from the dashboard</h3>
-            <p>In your existing dashboard, choose <strong>Add server</strong> and copy the server ID and single-use enrollment token. The token is displayed once; never put it in command-line arguments, URLs, tickets, or logs.</p>
-          </li>
-
-          <li class="install-step">
-            <h3>Enroll using the Python environment that contains WPFY</h3>
-            <p>Run the command shown by the dashboard with the agent-capable WPFY environment. Enter the token at the private prompt when asked. <code class="install-inline-code">https://panel.example.com</code> is a placeholder for your own dashboard URL, not a public WPFY endpoint.</p>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">Enroll this VPS</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-agent-enroll" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-agent-enroll">python3 -m wpfy.agent enroll --url https://panel.example.com --server-id SERVER_UUID</code></pre>
-            </div>
-          </li>
-
-          <li class="install-step">
-            <h3>Run one poll, then run continuously</h3>
-            <p>Run one poll and check that the server and its sites appear in the dashboard. For continuous polling, run the agent under a service manager.</p>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">One poll</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-agent-once" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-agent-once">python3 -m wpfy.agent run --once</code></pre>
-            </div>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">Continuous polling (service manager)</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-agent-run" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-agent-run">python3 -m wpfy.agent run</code></pre>
-            </div>
-            <p class="install-note install-note--after">Health checks are enabled by default. Other operations require explicit permission on the VPS. Each enrolled server polls over outbound HTTPS, so you do not need to expose a management port. The local CLI and running sites remain available if the dashboard is offline.</p>
-          </li>
-        </ol>
-
-        <p class="install-note install-note--after">Source: <a href="https://github.com/wpfyorg/wpfy/blob/main/src/wpfy/agent.py" rel="noopener">src/wpfy/agent.py on main</a> · <a href="https://github.com/wpfyorg/wpfy#the-panel" rel="noopener">Preview enrollment notes in the README</a></p>
-      </div>
-    </section>
-
-    <section class="install-section" id="local-panel" aria-labelledby="panel-title">
-      <div class="container">
-        <div class="install-section-head">
-          <p class="eyebrow">No Cloudflare account needed</p>
-          <h2 class="install-section-title" id="panel-title">Open the built-in panel on one VPS</h2>
-          <p class="install-section-lede">The local web panel runs on your server and does not require Cloudflare. Forward the loopback port over SSH, then start the panel in that session.</p>
-        </div>
-
-        <div class="install-split">
-          <div>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">SSH tunnel from your workstation</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-ssh" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-ssh">ssh -L 8642:127.0.0.1:8642 user@your-server</code></pre>
-            </div>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">Inside the SSH session</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-panel" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-panel">wpfy panel --local</code></pre>
-            </div>
-            <p class="install-note install-note--after">Open the local URL printed by WPFY and keep the SSH session open. Treat setup links and tokens like passwords. For repeat access, create a named administrator account and enable TOTP.</p>
-          </div>
-          <aside class="install-panel">
-            <h3>Publish the panel on a domain</h3>
-            <p>To expose the panel publicly, run <code class="install-inline-code">wpfy panel expose</code>. It checks DNS, named-user authentication, and TOTP enrollment before publishing.</p>
-            <div class="install-cmd">
-              <div class="install-cmd-head">
-                <span class="install-cmd-label">Expose panel</span>
-                <button type="button" class="copy-btn" data-copy-target="cmd-expose" aria-describedby="copy-status"><span class="copy-label">Copy</span></button>
-              </div>
-              <pre><code id="cmd-expose">wpfy panel expose</code></pre>
-            </div>
-            <p class="install-note install-note--after">The <code class="install-inline-code">--no-domain</code> option uses a self-signed certificate; prefer the SSH tunnel for temporary access. Never paste panel tokens or setup links into public issues or forums.</p>
-          </aside>
+        <div class="callout">
+          <p class="callout__title">Keep your existing Access policy</p>
+          <p>If your panel already sits behind Cloudflare Access, keep your existing Access application and policy. New one-click deployments use HTTPS Basic auth with username <code class="install-inline-code">admin</code> and the <code class="install-inline-code">PANEL_PASSWORD</code> secret by default. Do not remove an existing Access policy unless you intend to switch to Basic auth.</p>
         </div>
       </div>
     </section>
@@ -403,19 +389,19 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
           </div>
           <div class="install-boundary">
             <dt>Ubuntu-first</dt>
-            <dd>The v1.0.0 installer targets Ubuntu 24.04 with Docker Engine, Docker Compose, and systemd. Other distributions are not supported by this guide.</dd>
+            <dd>The VPS installer targets Ubuntu 24.04 with Docker Engine, Docker Compose, and systemd. Other distributions are not supported by this guide.</dd>
           </div>
           <div class="install-boundary">
             <dt>Wildcard SSL is Cloudflare-only</dt>
             <dd>Let’s Encrypt wildcard certificates require Cloudflare DNS credentials and the <code class="install-inline-code">--dns cloudflare</code> flow. There is no other DNS provider path.</dd>
           </div>
           <div class="install-boundary">
-            <dt>Control plane is not public</dt>
-            <dd>The Cloudflare Worker dashboard is private and unpublished. The public repo contains the VPS agent on <code class="install-inline-code">main</code> only; there is no one-click deploy or hosted WordPress.</dd>
+            <dt>Cloudflare hosts the panel, not WordPress</dt>
+            <dd>The panel and its D1 database run on Cloudflare Workers + D1. WordPress, PHP, MariaDB, and Redis stay on your VPS. Health checks are on by default; other operations need explicit opt-in with <code class="install-inline-code">--allow-operation</code>.</dd>
           </div>
           <div class="install-boundary">
-            <dt>Local panel first</dt>
-            <dd>The built-in panel and CLI work without a Cloudflare account. The preview agent and the local panel do not have identical capabilities.</dd>
+            <dt>VPS-hosted local panel is deprecated</dt>
+            <dd>Installing the panel on a VPS is deprecated in favor of the Cloudflare Workers + D1 panel. Existing local panel installations still work, but local panel setup is no longer documented for new installs.</dd>
           </div>
         </dl>
         <p class="install-note install-note--after">Questions or problems? Use the <a href="https://forum.wpfy.org/" rel="noopener">WPFY forum</a> or <a href="https://github.com/wpfyorg/wpfy/issues" rel="noopener">GitHub issues</a>. Redact credentials, IP addresses, domains, and <code class="install-inline-code">.env</code> contents from public reports.</p>
@@ -431,7 +417,7 @@ wpfy site ssl example.com --letsencrypt wildcard --dns cloudflare</code></pre>
           <a class="brand" href="/" aria-label="WPFY home">
             <img src="/assets/img/wpfy-logo-dark.svg" alt="WPFY" width="76" height="34">
           </a>
-          <p class="footer-tagline">Open-source WordPress control panel and CLI for Ubuntu VPS. One Docker Compose stack per site, on infrastructure you control.</p>
+          <p class="footer-tagline">Open-source WordPress control panel and CLI. Panel on Cloudflare Workers + D1; WordPress on your Ubuntu VPS.</p>
           <div class="footer-status">
             <span class="pill pill--beta">Beta / RC</span>
             <span class="pill pill--plain">AGPL-3.0-only</span>
